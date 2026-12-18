@@ -110,12 +110,19 @@ jobs:
       - name: Chuẩn bị SSH
         env:
           SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
-          KNOWN_HOSTS: ${{ vars.DEPLOY_KNOWN_HOSTS }}
+          # Khoá công khai của server: để ở tab Variables hay Secrets đều được.
+          KNOWN_HOSTS: ${{ vars.DEPLOY_KNOWN_HOSTS || secrets.DEPLOY_KNOWN_HOSTS }}
         run: |
-          if [ -z "$SSH_KEY" ] || [ -z "$KNOWN_HOSTS" ]; then
-            echo "::error::Thiếu secret DEPLOY_SSH_KEY hoặc variable DEPLOY_KNOWN_HOSTS (xem docs/DEPLOY.md)"
-            exit 1
+          missing=0
+          if [ -z "$SSH_KEY" ]; then
+            echo "::error::GitHub không đọc được DEPLOY_SSH_KEY. Phải tạo ở Settings → Secrets and variables → Actions → tab Secrets (không phải Variables, Codespaces hay Dependabot)."
+            missing=1
           fi
+          if [ -z "$KNOWN_HOSTS" ]; then
+            echo "::error::GitHub không đọc được DEPLOY_KNOWN_HOSTS. Tạo ở Settings → Secrets and variables → Actions (tab Variables hoặc Secrets)."
+            missing=1
+          fi
+          [ "$missing" = 0 ] || exit 1
           mkdir -p ~/.ssh && chmod 700 ~/.ssh
           printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy_key && chmod 600 ~/.ssh/deploy_key
           # Chỉ tin đúng khoá của server mình, chống bị giả mạo server.
