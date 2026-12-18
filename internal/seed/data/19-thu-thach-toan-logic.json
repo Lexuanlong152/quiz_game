@@ -1,0 +1,21 @@
+{
+  "title": "Thử thách: Toán & logic",
+  "description": "Tính nhẩm, xác suất và câu đố mẹo cần suy nghĩ kỹ.",
+  "questions": [
+    { "text": "Tổng các số tự nhiên từ 1 đến 100 bằng bao nhiêu?", "choices": ["5000", "5050", "5100", "10100"], "answer": 1, "time_limit": 30 },
+    { "text": "Có bao nhiêu số nguyên tố nhỏ hơn 30?", "choices": ["8", "9", "10", "11"], "answer": 2, "time_limit": 30 },
+    { "text": "Số nguyên tố nhỏ nhất có hai chữ số là số nào?", "choices": ["10", "11", "13", "17"], "answer": 1, "time_limit": 30 },
+    { "text": "Đồng hồ chỉ 3 giờ 15 phút. Góc nhỏ giữa kim giờ và kim phút là bao nhiêu độ?", "choices": ["0°", "7,5°", "15°", "22,5°"], "answer": 1, "time_limit": 30 },
+    { "text": "Một tam giác vuông có ba cạnh 3 cm, 4 cm, 5 cm. Diện tích của nó là bao nhiêu?", "choices": ["6 cm²", "7,5 cm²", "10 cm²", "12 cm²"], "answer": 0, "time_limit": 30 },
+    { "text": "Có bao nhiêu cách xếp 5 người đứng thành một hàng?", "choices": ["25", "60", "120", "720"], "answer": 2, "time_limit": 30 },
+    { "text": "Một người đi 60 km với vận tốc 30 km/h, rồi quay về với vận tốc 60 km/h. Vận tốc trung bình của cả đi lẫn về là bao nhiêu?", "choices": ["35 km/h", "40 km/h", "45 km/h", "50 km/h"], "answer": 1, "time_limit": 30 },
+    { "text": "Tung hai đồng xu cân đối. Xác suất cả hai đồng đều ra mặt ngửa là bao nhiêu?", "choices": ["1/3", "3/4", "1/4", "1/2"], "answer": 2, "time_limit": 30 },
+    { "text": "Vòi A chảy đầy bể trong 3 giờ, vòi B trong 6 giờ. Mở cả hai vòi cùng lúc thì bao lâu đầy bể?", "choices": ["1,5 giờ", "2 giờ", "3 giờ", "4,5 giờ"], "answer": 1, "time_limit": 30 },
+    { "text": "Tổng các góc trong của một ngũ giác là bao nhiêu độ?", "choices": ["360°", "450°", "540°", "720°"], "answer": 2, "time_limit": 30 },
+    { "text": "Một cái chai và một cái nút giá 1.100 đồng. Chai đắt hơn nút 1.000 đồng. Cái nút giá bao nhiêu?", "choices": ["50 đồng", "100 đồng", "150 đồng", "1.000 đồng"], "answer": 0, "time_limit": 30 },
+    { "text": "Số 25! (25 giai thừa) có bao nhiêu chữ số 0 ở tận cùng?", "choices": ["4", "5", "6", "7"], "answer": 2, "time_limit": 30 },
+    { "text": "5 máy làm xong 5 sản phẩm trong 5 phút. Vậy 100 máy làm xong 100 sản phẩm trong bao lâu?", "choices": ["1 phút", "5 phút", "20 phút", "100 phút"], "answer": 1, "time_limit": 30 },
+    { "text": "Khi viết các số từ 1 đến 100, ta phải viết bao nhiêu chữ số 9?", "choices": ["10", "11", "19", "20"], "answer": 3, "time_limit": 30 },
+    { "text": "Trong một nhóm 23 người, xác suất có ít nhất hai người trùng ngày sinh là khoảng bao nhiêu?", "choices": ["Khoảng 90%", "Khoảng 23%", "Khoảng 6%", "Khoảng 50%"], "answer": 3, "time_limit": 30 }
+  ]
+}

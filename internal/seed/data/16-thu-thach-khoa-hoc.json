@@ -1,0 +1,21 @@
+{
+  "title": "Thử thách: Khoa học",
+  "description": "Hóa học, vật lý, sinh học và thiên văn ở mức khó hơn.",
+  "questions": [
+    { "text": "Nguyên tố nào có kí hiệu hóa học là W?", "choices": ["Thiếc", "Bạch kim", "Vonfram", "Kẽm"], "answer": 2, "time_limit": 20 },
+    { "text": "Kí hiệu hóa học của natri là gì?", "choices": ["Na", "N", "Ne", "Ni"], "answer": 0, "time_limit": 20 },
+    { "text": "Nguyên tố nào có số hiệu nguyên tử bằng 6?", "choices": ["Nitơ", "Cacbon", "Oxy", "Bo"], "answer": 1, "time_limit": 20 },
+    { "text": "Trong hạt nhân nguyên tử, hạt nào không mang điện?", "choices": ["Nơtron", "Ion", "Electron", "Proton"], "answer": 0, "time_limit": 20 },
+    { "text": "Hằng số Avogadro có giá trị xấp xỉ bao nhiêu?", "choices": ["1,6 × 10⁻¹⁹", "3 × 10⁸", "6,022 × 10²³", "9,81"], "answer": 2, "time_limit": 20 },
+    { "text": "Hành tinh nào có một ngày (một vòng tự quay) dài hơn một năm (một vòng quanh Mặt Trời)?", "choices": ["Sao Kim", "Sao Mộc", "Sao Hỏa", "Sao Thủy"], "answer": 0, "time_limit": 20 },
+    { "text": "Nhiệt độ không tuyệt đối (0 K) bằng bao nhiêu độ C?", "choices": ["−173,15 °C", "−237,15 °C", "−373,15 °C", "−273,15 °C"], "answer": 3, "time_limit": 20 },
+    { "text": "Bào quan nào được gọi là \"nhà máy năng lượng\" của tế bào?", "choices": ["Lục lạp", "Ribôxôm", "Bộ máy Gôngi", "Ti thể"], "answer": 3, "time_limit": 20 },
+    { "text": "Ai là người phát hiện ra penicillin, loại kháng sinh đầu tiên?", "choices": ["Alexander Fleming", "Louis Pasteur", "Robert Koch", "Edward Jenner"], "answer": 0, "time_limit": 20 },
+    { "text": "Ánh sáng từ Mặt Trời đến Trái Đất mất khoảng bao lâu?", "choices": ["Khoảng 1 ngày", "Khoảng 1 giờ", "Khoảng 8 phút", "Khoảng 8 giây"], "answer": 2, "time_limit": 20 },
+    { "text": "Thành phần chính của khí thiên nhiên là chất nào?", "choices": ["Butan", "Mêtan", "Hiđro", "Propan"], "answer": 1, "time_limit": 20 },
+    { "text": "Ai là người công bố bảng tuần hoàn các nguyên tố hóa học (năm 1869)?", "choices": ["Marie Curie", "Dmitri Mendeleev", "Antoine Lavoisier", "John Dalton"], "answer": 1, "time_limit": 20 },
+    { "text": "Các nguyên tử trong phân tử nước liên kết với nhau bằng loại liên kết nào?", "choices": ["Liên kết cộng hóa trị", "Liên kết ion", "Liên kết kim loại", "Liên kết hiđro"], "answer": 0, "time_limit": 20 },
+    { "text": "Tốc độ âm thanh trong không khí (khoảng 20 °C) xấp xỉ bao nhiêu?", "choices": ["34 m/s", "343 m/s", "1.500 m/s", "3.000 m/s"], "answer": 1, "time_limit": 20 },
+    { "text": "Theo khối lượng, nguyên tố nào phổ biến nhất trong vỏ Trái Đất?", "choices": ["Nhôm", "Sắt", "Oxy", "Silic"], "answer": 2, "time_limit": 20 }
+  ]
+}

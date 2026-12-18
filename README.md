@@ -3,7 +3,7 @@
 Backend cho game đố vui realtime, viết bằng Go và PostgreSQL.
 
 Đã có:
-- **Giai đoạn 1**: API quản lý bộ câu hỏi và câu hỏi, lưu trong PostgreSQL, có sẵn 13 bộ câu hỏi mẫu (210 câu): kiến thức chung, Việt Nam, công nghệ, lịch sử, địa lý thế giới, khoa học, động vật, thể thao, văn học, toán vui & đố mẹo, tiếng Anh, ẩm thực, cơ thể người.
+- **Giai đoạn 1**: API quản lý bộ câu hỏi và câu hỏi, lưu trong PostgreSQL, có sẵn 19 bộ câu hỏi mẫu (300 câu): kiến thức chung, Việt Nam, công nghệ, lịch sử, địa lý thế giới, khoa học, động vật, thể thao, văn học, toán vui & đố mẹo, tiếng Anh, ẩm thực, cơ thể người, cùng 6 bộ **Thử thách** khó hơn (lịch sử, địa lý, khoa học, lập trình, văn học, toán & logic).
 - **Giai đoạn 2**: tạo phòng có mã 4 số; người chơi vào phòng qua WebSocket; danh sách người chơi cập nhật realtime; chủ phòng mời người chơi ra hoặc đóng phòng; tải lại trang hay mất mạng thì tự vào lại.
 - **Giai đoạn 3**: vòng chơi hoàn chỉnh. Đếm ngược, hiện câu hỏi, người chơi bấm đáp án trên điện thoại, chấm điểm theo tốc độ (đúng được 500–1000 điểm, càng nhanh càng nhiều), công bố đáp án kèm thống kê, bảng xếp hạng sau mỗi câu, bục nhận giải lúc kết thúc, chơi lại.
 - **Giai đoạn 4**: các tính năng cho điện thoại và màn chiếu:

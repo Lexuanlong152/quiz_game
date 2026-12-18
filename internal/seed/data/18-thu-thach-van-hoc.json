@@ -1,0 +1,21 @@
+{
+  "title": "Thử thách: Văn học Việt Nam",
+  "description": "Tác giả, tác phẩm và thể thơ từ trung đại đến hiện đại.",
+  "questions": [
+    { "text": "\"Hịch tướng sĩ\" là tác phẩm của ai?", "choices": ["Lý Thường Kiệt", "Trần Hưng Đạo", "Trần Nhân Tông", "Nguyễn Trãi"], "answer": 1, "time_limit": 20 },
+    { "text": "Tiểu thuyết lịch sử \"Hoàng Lê nhất thống chí\" là của nhóm tác giả nào?", "choices": ["Tao Đàn nhị thập bát tú", "Ngô gia văn phái", "Tự Lực văn đoàn", "Nhóm Xuân Thu nhã tập"], "answer": 1, "time_limit": 20 },
+    { "text": "Ai là tác giả nguyên tác chữ Hán của \"Chinh phụ ngâm\"?", "choices": ["Nguyễn Gia Thiều", "Đặng Trần Côn", "Nguyễn Du", "Đoàn Thị Điểm"], "answer": 1, "time_limit": 20 },
+    { "text": "\"Cung oán ngâm khúc\" là tác phẩm của ai?", "choices": ["Bà Huyện Thanh Quan", "Nguyễn Khuyến", "Đặng Trần Côn", "Nguyễn Gia Thiều"], "answer": 3, "time_limit": 20 },
+    { "text": "Nhà thơ nào được mệnh danh là \"Bà chúa thơ Nôm\"?", "choices": ["Bà Huyện Thanh Quan", "Xuân Quỳnh", "Hồ Xuân Hương", "Đoàn Thị Điểm"], "answer": 2, "time_limit": 20 },
+    { "text": "\"Truyện Kiều\" của Nguyễn Du gồm bao nhiêu câu thơ?", "choices": ["2354", "3254", "3452", "3524"], "answer": 1, "time_limit": 20 },
+    { "text": "Câu thơ \"Ngày xuân con én đưa thoi\" nằm trong tác phẩm nào?", "choices": ["Chinh phụ ngâm", "Truyện Kiều", "Cung oán ngâm khúc", "Lục Vân Tiên"], "answer": 1, "time_limit": 20 },
+    { "text": "Tập thơ \"Nhật ký trong tù\" được Hồ Chí Minh viết bằng chữ gì?", "choices": ["Chữ Quốc ngữ", "Tiếng Pháp", "Chữ Nôm", "Chữ Hán"], "answer": 3, "time_limit": 20 },
+    { "text": "Nhân vật Xuân Tóc Đỏ xuất hiện trong tác phẩm nào?", "choices": ["Tắt đèn", "Số đỏ", "Chí Phèo", "Bỉ vỏ"], "answer": 1, "time_limit": 20 },
+    { "text": "Tiểu thuyết \"Tắt đèn\" là của nhà văn nào?", "choices": ["Nguyên Hồng", "Ngô Tất Tố", "Vũ Trọng Phụng", "Nam Cao"], "answer": 1, "time_limit": 20 },
+    { "text": "Ai là người đứng đầu, sáng lập nhóm Tự Lực văn đoàn?", "choices": ["Thạch Lam", "Khái Hưng", "Nhất Linh", "Hoàng Đạo"], "answer": 2, "time_limit": 20 },
+    { "text": "Trong thể thơ song thất lục bát, mỗi khổ có mấy câu?", "choices": ["2", "3", "4", "6"], "answer": 2, "time_limit": 20 },
+    { "text": "\"Truyện Lục Vân Tiên\" là tác phẩm của ai?", "choices": ["Nguyễn Khuyến", "Nguyễn Du", "Nguyễn Đình Chiểu", "Tú Xương"], "answer": 2, "time_limit": 20 },
+    { "text": "Bài thơ \"Tây Tiến\" là của nhà thơ nào?", "choices": ["Chính Hữu", "Quang Dũng", "Tố Hữu", "Huy Cận"], "answer": 1, "time_limit": 20 },
+    { "text": "Truyện ngắn \"Vợ chồng A Phủ\" là của nhà văn nào?", "choices": ["Nguyễn Minh Châu", "Kim Lân", "Tô Hoài", "Nguyễn Tuân"], "answer": 2, "time_limit": 20 }
+  ]
+}

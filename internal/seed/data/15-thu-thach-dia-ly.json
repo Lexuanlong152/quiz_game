@@ -1,0 +1,21 @@
+{
+  "title": "Thử thách: Địa lý thế giới",
+  "description": "Thủ đô, đỉnh núi, sông hồ và eo biển ít người nhớ.",
+  "questions": [
+    { "text": "Thủ đô của New Zealand là thành phố nào?", "choices": ["Wellington", "Auckland", "Christchurch", "Queenstown"], "answer": 0, "time_limit": 20 },
+    { "text": "Thủ đô của Brazil là thành phố nào?", "choices": ["Brasília", "São Paulo", "Salvador", "Rio de Janeiro"], "answer": 0, "time_limit": 20 },
+    { "text": "Thủ đô hành chính của Nam Phi là thành phố nào?", "choices": ["Johannesburg", "Durban", "Cape Town", "Pretoria"], "answer": 3, "time_limit": 20 },
+    { "text": "Thủ đô của Thổ Nhĩ Kỳ là thành phố nào?", "choices": ["Ankara", "Istanbul", "Izmir", "Antalya"], "answer": 0, "time_limit": 20 },
+    { "text": "Quốc gia không giáp biển nào có diện tích lớn nhất thế giới?", "choices": ["Bolivia", "Ethiopia", "Kazakhstan", "Mông Cổ"], "answer": 2, "time_limit": 20 },
+    { "text": "Eo biển nào ngăn cách châu Á với châu Mỹ?", "choices": ["Eo biển Bering", "Eo biển Gibraltar", "Eo biển Magellan", "Eo biển Malacca"], "answer": 0, "time_limit": 20 },
+    { "text": "Kênh đào Suez nối biển Địa Trung Hải với biển nào?", "choices": ["Biển Caspi", "Biển Đỏ", "Biển Ả Rập", "Biển Đen"], "answer": 1, "time_limit": 20 },
+    { "text": "Đỉnh núi cao nhất châu Phi là đỉnh nào?", "choices": ["Mont Blanc", "Kilimanjaro", "Elbrus", "Kenya"], "answer": 1, "time_limit": 20 },
+    { "text": "Đỉnh núi cao nhất châu Mỹ là đỉnh nào?", "choices": ["Aconcagua", "Denali", "Chimborazo", "Huascarán"], "answer": 0, "time_limit": 20 },
+    { "text": "Con sông dài nhất châu Âu là sông nào?", "choices": ["Sông Danube", "Sông Rhine", "Sông Dnieper", "Sông Volga"], "answer": 3, "time_limit": 20 },
+    { "text": "Tính cả các vùng lãnh thổ hải ngoại, quốc gia nào có nhiều múi giờ nhất?", "choices": ["Mỹ", "Pháp", "Nga", "Trung Quốc"], "answer": 1, "time_limit": 20 },
+    { "text": "Thủ đô hiện nay của Myanmar là thành phố nào?", "choices": ["Naypyidaw", "Bago", "Yangon", "Mandalay"], "answer": 0, "time_limit": 20 },
+    { "text": "Hồ Titicaca nằm trên biên giới của hai nước nào?", "choices": ["Brazil và Paraguay", "Ecuador và Colombia", "Peru và Bolivia", "Chile và Argentina"], "answer": 2, "time_limit": 20 },
+    { "text": "Quốc gia nào có đường bờ biển dài nhất thế giới?", "choices": ["Indonesia", "Nga", "Na Uy", "Canada"], "answer": 3, "time_limit": 20 },
+    { "text": "Điểm thấp nhất trên đất liền của Trái Đất nằm ở bờ hồ nào?", "choices": ["Hồ Baikal", "Biển Aral", "Biển Caspi", "Biển Chết"], "answer": 3, "time_limit": 20 }
+  ]
+}
