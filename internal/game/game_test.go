@@ -39,6 +39,7 @@ func testConfig() game.Config {
 	cfg := game.DefaultConfig()
 	cfg.MaxPlayers = 3
 	cfg.HelloTimeout = time.Second
+	cfg.ShuffleQuestions = false // test cần biết trước câu nào đến trước
 	return cfg
 }
 
