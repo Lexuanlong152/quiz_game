@@ -258,7 +258,15 @@ Ngoài các lưu ý ở phần [Nền tảng khác](#nền-tảng-khác-flyio-ra
 
 ## Tự động deploy bằng GitHub Actions
 
-Sau khi cấu hình xong, mỗi lần push lên nhánh `main`, GitHub sẽ tự kiểm tra rồi đưa bản mới lên server:
+Dự án dùng hai nhánh:
+
+| Nhánh | Dùng để | Khi push hoặc merge vào |
+|---|---|---|
+| `develop` | Gom các thay đổi đang làm | GitHub chỉ **kiểm tra**: test, lint, build thử |
+| `main` | Bản đang chạy cho người dùng | GitHub kiểm tra, **qua hết thì deploy** lên server |
+
+Pull request vào `develop` hoặc `main` cũng được kiểm tra, nhưng không bao giờ được deploy.
+Khi merge pull request, GitHub tạo một lần push vào nhánh đích, nên merge vào `main` cũng sẽ deploy.
 
 ```
 push main ──> test, lint, build thử ──(đều qua)──> deploy:
@@ -270,7 +278,7 @@ push main ──> test, lint, build thử ──(đều qua)──> deploy:
 
 - Workflow nằm trong [`.github/workflows/ci.yml`](../.github/workflows/ci.yml), job `deploy`.
 - Server không cần mã nguồn và không phải tự build, nên máy 1 GB RAM vẫn chạy nhẹ nhàng.
-- Pull request chỉ được kiểm tra, không bao giờ được deploy.
+- Push liên tiếp vào `develop` hoặc vào một PR: lần kiểm tra cũ bị huỷ, chỉ kiểm tra bản mới nhất. Trên `main` thì không huỷ, để không cắt ngang lần deploy đang chạy.
 - Khi chưa cấu hình, job `deploy` tự bỏ qua, CI vẫn chạy bình thường.
 
 **Cần có trước:** server đã chạy được ít nhất một lần theo hướng dẫn ở trên, và đã có file `~/donhanh/.env`.
@@ -317,14 +325,25 @@ mở `https://<DOMAIN>/host.html` để kiểm tra.
 
 | Việc | Cách làm |
 |---|---|
-| Đưa bản mới lên | `git push` lên `main` (hoặc merge pull request vào `main`) |
+| Làm tính năng mới | Tạo nhánh từ `develop`, mở pull request vào `develop`, CI xanh thì merge |
+| Đưa bản mới lên server | Mở pull request **`develop` → `main`**, CI xanh thì merge; GitHub tự deploy |
+| Sửa gấp trên server | Sửa trên nhánh tách từ `main`, merge vào `main`, rồi merge `main` ngược về `develop` |
 | Deploy lại mà không sửa code | **Actions → CI/CD → Run workflow** |
 | Quay lại bản cũ | **Actions**, mở lần chạy cũ đã xanh → **Re-run all jobs** |
 | Xem image đã build | Trang repo → mục **Packages** |
 | Thu hồi quyền của GitHub | Trên server, xoá dòng `github-deploy` trong `~/.ssh/authorized_keys` |
 
-Mỗi lần deploy, app khởi động lại nên **các phòng đang chơi sẽ bị đóng**. Hãy push lên `main` lúc không có ai đang chơi,
-còn khi đang sửa dở thì làm trên nhánh khác.
+Mỗi lần deploy, app khởi động lại nên **các phòng đang chơi sẽ bị đóng**. Hãy merge vào `main` lúc không có ai đang chơi.
+
+**Nên bật bảo vệ nhánh `main`**, để không ai lỡ tay push thẳng code chưa qua kiểm tra lên server:
+1. Vào repo → **Settings → Rules → Rulesets → New ruleset → New branch ruleset**.
+2. **Ruleset name:** `main`. **Enforcement status:** Active. **Target branches:** Add target → Include by pattern → `main`.
+3. Tick **Require a pull request before merging**.
+4. Tick **Require status checks to pass**, rồi bấm **Add checks** và chọn `test`, `lint`, `docker`.
+   Các check này chỉ hiện ra sau khi CI đã chạy ít nhất một lần.
+5. Bấm **Create**.
+
+Làm tương tự cho `develop` nếu muốn mọi thay đổi đều phải qua pull request.
 
 | Lỗi trong log của job `deploy` | Cách sửa |
 |---|---|
