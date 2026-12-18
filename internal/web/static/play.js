@@ -148,6 +148,7 @@ function handle(msg) {
     case 'reveal':
       stopTimer();
       lastReveal = d;
+      showNextCountdown(d);
       break; // màn hình kết quả hiện khi nhận "answer_result" ngay sau đó
 
     case 'answer_result':
@@ -289,6 +290,17 @@ function onResult(d) {
   }
   lastRank = d.rank;
   show('result-view');
+}
+
+// showNextCountdown hiện "Câu tiếp theo sau N giây" dưới kết quả, nếu server sẽ tự chuyển câu.
+function showNextCountdown(d) {
+  const el = $('r-next');
+  el.textContent = '';
+  if (!(d.remaining_ms > 0)) return;
+  const label = d.is_last ? 'Kết quả chung cuộc' : 'Câu tiếp theo';
+  runTimer(d.remaining_ms, d.remaining_ms, {
+    onSecond: (s) => { el.textContent = `${label} sau ${s} giây`; },
+  });
 }
 
 function onGameOver(d) {

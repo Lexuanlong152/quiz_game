@@ -95,9 +95,17 @@ jobs:
           IMAGE="ghcr.io/${GITHUB_REPOSITORY,,}:${GITHUB_SHA::12}"
           echo "IMAGE=$IMAGE" >> "$GITHUB_ENV"
           echo "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
-          docker build -t "$IMAGE" --build-arg VERSION="${GITHUB_SHA::12}" \
+          # --provenance=false: không đóng gói thêm "giấy chứng nhận build", để image chỉ có một manifest.
+          # Nhờ vậy ghcr.io đọc được nhãn image.source và gắn package vào repo này; nếu không gắn được,
+          # token của workflow bị từ chối ("denied") khi ghi manifest.
+          docker build -t "$IMAGE" --build-arg VERSION="${GITHUB_SHA::12}" --provenance=false \
             --label org.opencontainers.image.source="https://github.com/$GITHUB_REPOSITORY" .
-          docker push "$IMAGE"
+          # Lần đẩy đầu tiên của một package mới đôi khi lỗi ngẫu nhiên: thử lại tối đa 3 lần.
+          for attempt in 1 2 3; do
+            docker push "$IMAGE" && break
+            [ "$attempt" = 3 ] && exit 1
+            echo "Đẩy image lỗi, thử lại sau 10 giây..."; sleep 10
+          done
 
       - name: Chuẩn bị SSH
         env:

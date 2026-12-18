@@ -1,0 +1,21 @@
+{
+  "title": "Thử thách: Lập trình",
+  "description": "Go, HTTP, SQL, cấu trúc dữ liệu và thuật toán.",
+  "questions": [
+    { "text": "Trong Go, hàm nào được chạy tự động trước hàm main(), một lần cho mỗi package?", "choices": ["start()", "setup()", "init()", "before()"], "answer": 2, "time_limit": 20 },
+    { "text": "Trong Go, câu lệnh sau defer được chạy khi nào?", "choices": ["Khi hàm chứa nó kết thúc", "Ngay lập tức", "Khi có lỗi xảy ra", "Khi chương trình kết thúc"], "answer": 0, "time_limit": 20 },
+    { "text": "Trong Go, ghi một phần tử vào map chưa khởi tạo (nil map) thì sao?", "choices": ["Bỏ qua lệnh ghi", "Tự tạo map mới", "Báo lỗi khi biên dịch", "Gây panic khi chạy"], "answer": 3, "time_limit": 20 },
+    { "text": "Trong Go, giá trị mặc định (zero value) của một con trỏ là gì?", "choices": ["undefined", "nil", "0", "\"\""], "answer": 1, "time_limit": 20 },
+    { "text": "Trong Go, len(\"Việt\") trả về bao nhiêu?", "choices": ["4", "5", "6", "8"], "answer": 2, "time_limit": 20 },
+    { "text": "Mã trạng thái HTTP 429 có nghĩa là gì?", "choices": ["Service Unavailable", "Too Many Requests", "Forbidden", "Unauthorized"], "answer": 1, "time_limit": 20 },
+    { "text": "Mã trạng thái HTTP nào nghĩa là \"Unauthorized\" (chưa xác thực)?", "choices": ["400", "401", "403", "407"], "answer": 1, "time_limit": 20 },
+    { "text": "Để chuyển một kết nối HTTP sang WebSocket, trình duyệt gửi header nào?", "choices": ["Upgrade", "Location", "Cookie", "Accept"], "answer": 0, "time_limit": 20 },
+    { "text": "Trong mô hình OSI, giao thức HTTP thuộc tầng nào?", "choices": ["Tầng giao vận", "Tầng mạng", "Tầng vật lý", "Tầng ứng dụng"], "answer": 3, "time_limit": 20 },
+    { "text": "Tìm kiếm nhị phân trên mảng đã sắp xếp có độ phức tạp thời gian là bao nhiêu?", "choices": ["O(1)", "O(n log n)", "O(log n)", "O(n)"], "answer": 2, "time_limit": 20 },
+    { "text": "Cấu trúc dữ liệu nào hoạt động theo nguyên tắc \"vào sau, ra trước\" (LIFO)?", "choices": ["Cây nhị phân", "Bảng băm (hash table)", "Ngăn xếp (stack)", "Hàng đợi (queue)"], "answer": 2, "time_limit": 20 },
+    { "text": "Thuật toán sắp xếp nào chọn một phần tử chốt (pivot) rồi chia mảng thành hai phần?", "choices": ["Bubble sort", "Selection sort", "Quick sort", "Insertion sort"], "answer": 2, "time_limit": 20 },
+    { "text": "Trong SQL, mệnh đề nào dùng để lọc các nhóm sau GROUP BY?", "choices": ["HAVING", "ORDER BY", "LIMIT", "WHERE"], "answer": 0, "time_limit": 20 },
+    { "text": "Câu lệnh SQL nào xoá toàn bộ dữ liệu của bảng nhưng vẫn giữ cấu trúc bảng?", "choices": ["TRUNCATE TABLE", "CREATE TABLE", "ALTER TABLE", "DROP TABLE"], "answer": 0, "time_limit": 20 },
+    { "text": "1 KiB (kibibyte) bằng bao nhiêu byte?", "choices": ["512", "1000", "1024", "2048"], "answer": 2, "time_limit": 20 }
+  ]
+}

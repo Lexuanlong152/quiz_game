@@ -1,0 +1,21 @@
+{
+  "title": "Thử thách: Lịch sử Việt Nam",
+  "description": "Câu hỏi khó: triều đại, luật lệ, nhân vật và trận đánh.",
+  "questions": [
+    { "text": "Bộ luật Hồng Đức được ban hành dưới triều vua nào?", "choices": ["Lê Thánh Tông", "Lê Nhân Tông", "Lê Thái Tổ", "Lê Hiển Tông"], "answer": 0, "time_limit": 20 },
+    { "text": "Bộ \"Hoàng Việt luật lệ\" (luật Gia Long) là bộ luật của triều đại nào?", "choices": ["Nhà Trần", "Nhà Hậu Lê", "Nhà Tây Sơn", "Nhà Nguyễn"], "answer": 3, "time_limit": 20 },
+    { "text": "Năm 1858, liên quân Pháp – Tây Ban Nha nổ súng tấn công nước ta lần đầu tiên ở đâu?", "choices": ["Gia Định", "Đà Nẵng", "Thuận An", "Hà Nội"], "answer": 1, "time_limit": 20 },
+    { "text": "Khoa thi Nho học đầu tiên ở nước ta (năm 1075) được mở dưới triều vua nào?", "choices": ["Lý Anh Tông", "Lý Thánh Tông", "Lý Nhân Tông", "Lý Thái Tổ"], "answer": 2, "time_limit": 20 },
+    { "text": "Thời Trần, Hội nghị Diên Hồng là cuộc hội nghị của những ai?", "choices": ["Các bô lão trong cả nước", "Các vương hầu, tướng lĩnh", "Các nho sĩ đỗ đạt", "Các sứ thần nước ngoài"], "answer": 0, "time_limit": 20 },
+    { "text": "Hồ Quý Ly lập ra nhà Hồ và đặt quốc hiệu là gì?", "choices": ["Đại Nam", "Đại Cồ Việt", "Đại Ngu", "Đại Việt"], "answer": 2, "time_limit": 20 },
+    { "text": "Kinh đô của nhà Hồ (nay thuộc Thanh Hóa) có tên là gì?", "choices": ["Phú Xuân", "Tây Đô", "Thăng Long", "Hoa Lư"], "answer": 1, "time_limit": 20 },
+    { "text": "Vua Gia Long đặt quốc hiệu \"Việt Nam\" vào năm nào?", "choices": ["1802", "1804", "1820", "1838"], "answer": 1, "time_limit": 20 },
+    { "text": "Vị vua nào đổi quốc hiệu nước ta thành Đại Nam?", "choices": ["Tự Đức", "Gia Long", "Thiệu Trị", "Minh Mạng"], "answer": 3, "time_limit": 20 },
+    { "text": "Khởi nghĩa Lam Sơn bùng nổ vào năm nào?", "choices": ["1407", "1418", "1427", "1428"], "answer": 1, "time_limit": 20 },
+    { "text": "Năm 1427, tướng giặc nào bị nghĩa quân Lam Sơn chém đầu ở ải Chi Lăng?", "choices": ["Mộc Thạnh", "Vương Thông", "Trương Phụ", "Liễu Thăng"], "answer": 3, "time_limit": 20 },
+    { "text": "Tướng nào của quân Nguyên bị bắt sống trong trận Bạch Đằng năm 1288?", "choices": ["Ô Mã Nhi", "Thoát Hoan", "Hốt Tất Liệt", "Toa Đô"], "answer": 0, "time_limit": 20 },
+    { "text": "Năm 1788, Nguyễn Huệ lên ngôi hoàng đế ở đâu trước khi tiến quân ra Bắc?", "choices": ["Thăng Long", "Núi Bân (Phú Xuân)", "Gia Định", "Quy Nhơn"], "answer": 1, "time_limit": 20 },
+    { "text": "Chiến dịch Điện Biên Phủ năm 1954 kéo dài bao nhiêu ngày đêm?", "choices": ["45", "55", "56", "60"], "answer": 2, "time_limit": 20 },
+    { "text": "Phong trào Đông Du (đưa thanh niên sang Nhật học) do ai khởi xướng?", "choices": ["Huỳnh Thúc Kháng", "Lương Văn Can", "Phan Bội Châu", "Phan Châu Trinh"], "answer": 2, "time_limit": 20 }
+  ]
+}

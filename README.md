@@ -3,7 +3,7 @@
 Backend cho game đố vui realtime, viết bằng Go và PostgreSQL.
 
 Đã có:
-- **Giai đoạn 1**: API quản lý bộ câu hỏi và câu hỏi, lưu trong PostgreSQL, có sẵn 13 bộ câu hỏi mẫu (210 câu): kiến thức chung, Việt Nam, công nghệ, lịch sử, địa lý thế giới, khoa học, động vật, thể thao, văn học, toán vui & đố mẹo, tiếng Anh, ẩm thực, cơ thể người.
+- **Giai đoạn 1**: API quản lý bộ câu hỏi và câu hỏi, lưu trong PostgreSQL, có sẵn 19 bộ câu hỏi mẫu (300 câu): kiến thức chung, Việt Nam, công nghệ, lịch sử, địa lý thế giới, khoa học, động vật, thể thao, văn học, toán vui & đố mẹo, tiếng Anh, ẩm thực, cơ thể người, cùng 6 bộ **Thử thách** khó hơn (lịch sử, địa lý, khoa học, lập trình, văn học, toán & logic).
 - **Giai đoạn 2**: tạo phòng có mã 4 số; người chơi vào phòng qua WebSocket; danh sách người chơi cập nhật realtime; chủ phòng mời người chơi ra hoặc đóng phòng; tải lại trang hay mất mạng thì tự vào lại.
 - **Giai đoạn 3**: vòng chơi hoàn chỉnh. Đếm ngược, hiện câu hỏi, người chơi bấm đáp án trên điện thoại, chấm điểm theo tốc độ (đúng được 500–1000 điểm, càng nhanh càng nhiều), công bố đáp án kèm thống kê, bảng xếp hạng sau mỗi câu, bục nhận giải lúc kết thúc, chơi lại.
 - **Giai đoạn 4**: các tính năng cho điện thoại và màn chiếu:
@@ -29,7 +29,7 @@ Module `task` cũ (lưu trong RAM) vẫn được giữ lại làm ví dụ so s
 
 1. Chạy server (xem phần Bắt đầu nhanh) rồi mở http://localhost:8080/host.html, chọn bộ câu hỏi và bấm **Tạo phòng**.
 2. Mở thêm vài tab http://localhost:8080, nhập mã phòng và tên. Mỗi tab là một người chơi.
-3. Bấm **Bắt đầu** ở tab chủ phòng, rồi trả lời ở các tab người chơi. Khi mọi người đã trả lời (hoặc hết giờ), đáp án được công bố; chủ phòng bấm **Câu tiếp theo**.
+3. Bấm **Bắt đầu** ở tab chủ phòng, rồi trả lời ở các tab người chơi. Khi mọi người đã trả lời (hoặc hết giờ), đáp án được công bố; sau 8 giây game tự sang câu tiếp theo (chủ phòng bấm **Câu tiếp theo** nếu muốn chuyển ngay).
 4. Thử tải lại trang giữa chừng: người chơi quay về đúng câu đang hỏi, giữ nguyên điểm và đáp án đã chọn.
 
 **Chơi bằng điện thoại:** điện thoại và máy tính dùng chung wifi, rồi quét mã QR trên trang chủ phòng.

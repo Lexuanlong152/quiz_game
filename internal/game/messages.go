@@ -137,6 +137,9 @@ type revealData struct {
 	Counts      []int         `json:"counts"`  // số người chọn mỗi đáp án
 	Leaderboard []leaderEntry `json:"leaderboard"`
 	IsLast      bool          `json:"is_last"`
+	// RemainingMS: còn bao lâu nữa thì tự sang câu tiếp theo (hoặc kết quả chung cuộc).
+	// 0 nghĩa là không tự chuyển, chờ chủ phòng bấm.
+	RemainingMS int64 `json:"remaining_ms"`
 }
 
 type answerResultData struct {

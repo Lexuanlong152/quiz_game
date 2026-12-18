@@ -82,9 +82,9 @@ type Room struct {
 	qStart       time.Time      // lúc câu hỏi hiện tại bắt đầu
 	qLimit       time.Duration  // thời gian trả lời của câu hiện tại
 	answers      map[int]answer // playerID -> câu trả lời cho câu hiện tại
-	timer        *time.Timer    // hẹn giờ chuyển trạng thái (hết đếm ngược, hết giờ trả lời)
+	timer        *time.Timer    // hẹn giờ chuyển trạng thái (hết đếm ngược, hết giờ trả lời, hết giờ xem đáp án)
 	phaseEnd     time.Time      // lúc timer sẽ kêu
-	lastReveal   []byte         // message "reveal" gần nhất, gửi lại cho người vào lại
+	lastReveal   *revealData    // nội dung "reveal" gần nhất, gửi lại cho người vào lại
 	lastGameOver []byte         // message "game_over", gửi lại cho người vào lại
 }
 
