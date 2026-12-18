@@ -124,7 +124,14 @@ jobs:
           fi
           [ "$missing" = 0 ] || exit 1
           mkdir -p ~/.ssh && chmod 700 ~/.ssh
-          printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy_key && chmod 600 ~/.ssh/deploy_key
+          # Bỏ ký tự \r (xuống dòng kiểu Windows khi copy/paste) để OpenSSH đọc được khoá.
+          printf '%s\n' "$SSH_KEY" | tr -d '\r' > ~/.ssh/deploy_key && chmod 600 ~/.ssh/deploy_key
+          if ! pub=$(ssh-keygen -y -f ~/.ssh/deploy_key 2>/dev/null); then
+            echo "::error::DEPLOY_SSH_KEY không phải khoá riêng hợp lệ. Trên server chạy 'cat ~/.ssh/github_deploy' (file KHÔNG có đuôi .pub), copy đủ từ dòng -----BEGIN OPENSSH PRIVATE KEY----- đến hết dòng -----END OPENSSH PRIVATE KEY----- rồi dán lại vào secret."
+            exit 1
+          fi
+          echo "Khoá công khai tương ứng (phải có trong ~/.ssh/authorized_keys trên server):"
+          echo "$pub"
           # Chỉ tin đúng khoá của server mình, chống bị giả mạo server.
           printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
           cat >> ~/.ssh/config <<EOF
