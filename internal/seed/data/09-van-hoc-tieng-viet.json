@@ -1,0 +1,21 @@
+{
+  "title": "Văn học & tiếng Việt",
+  "description": "Tác giả, tác phẩm và những điều thú vị của tiếng mẹ đẻ.",
+  "questions": [
+    { "text": "\"Truyện Kiều\" còn có tên gọi khác là gì?", "choices": ["Cung oán ngâm khúc", "Lục Vân Tiên", "Chinh phụ ngâm", "Đoạn trường tân thanh"], "answer": 3 },
+    { "text": "\"Dế Mèn phiêu lưu ký\" là tác phẩm của nhà văn nào?", "choices": ["Kim Lân", "Tô Hoài", "Nguyễn Tuân", "Nam Cao"], "answer": 1 },
+    { "text": "Truyện ngắn \"Lão Hạc\" là của nhà văn nào?", "choices": ["Ngô Tất Tố", "Vũ Trọng Phụng", "Thạch Lam", "Nam Cao"], "answer": 3 },
+    { "text": "Tiểu thuyết \"Số đỏ\" là tác phẩm của ai?", "choices": ["Vũ Trọng Phụng", "Nguyễn Công Hoan", "Nhất Linh", "Nam Cao"], "answer": 0 },
+    { "text": "Nhân vật chính trong tiểu thuyết \"Tắt đèn\" của Ngô Tất Tố là ai?", "choices": ["Chí Phèo", "Chị Dậu", "Lão Hạc", "Xuân Tóc Đỏ"], "answer": 1 },
+    { "text": "Bài thơ \"Bánh trôi nước\" là của ai?", "choices": ["Bà Huyện Thanh Quan", "Hồ Xuân Hương", "Xuân Quỳnh", "Đoàn Thị Điểm"], "answer": 1 },
+    { "text": "Tập thơ \"Nhật ký trong tù\" là của tác giả nào?", "choices": ["Huy Cận", "Tố Hữu", "Xuân Diệu", "Hồ Chí Minh"], "answer": 3 },
+    { "text": "Truyện ngắn \"Chiếc lược ngà\" là của nhà văn nào?", "choices": ["Lê Minh Khuê", "Kim Lân", "Nguyễn Minh Châu", "Nguyễn Quang Sáng"], "answer": 3 },
+    { "text": "Tiếng Việt có bao nhiêu thanh điệu?", "choices": ["4", "5", "6", "7"], "answer": 2 },
+    { "text": "Bảng chữ cái tiếng Việt có bao nhiêu chữ cái?", "choices": ["24", "26", "29", "33"], "answer": 2 },
+    { "text": "Mỗi cặp câu thơ lục bát có số chữ như thế nào?", "choices": ["5 chữ và 7 chữ", "6 chữ và 8 chữ", "7 chữ và 7 chữ", "8 chữ và 8 chữ"], "answer": 1 },
+    { "text": "Truyện \"Tấm Cám\" thuộc thể loại nào?", "choices": ["Truyện cười", "Truyện cổ tích", "Truyện ngụ ngôn", "Tiểu thuyết"], "answer": 1 },
+    { "text": "Truyền thuyết \"Sơn Tinh, Thủy Tinh\" giải thích hiện tượng tự nhiên nào?", "choices": ["Động đất", "Lũ lụt hằng năm", "Nhật thực", "Hạn hán"], "answer": 1 },
+    { "text": "Câu \"Ăn quả nhớ kẻ trồng cây\" khuyên chúng ta điều gì?", "choices": ["Tiết kiệm", "Ăn nhiều trái cây", "Chăm chỉ trồng cây", "Biết ơn người đi trước"], "answer": 3 },
+    { "text": "Từ nào sau đây là từ láy?", "choices": ["Quần áo", "Lung linh", "Bàn ghế", "Sách vở"], "answer": 1 }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "title": "Ẩm thực",
+  "description": "Món ngon Việt Nam và thế giới: đọc xong là đói.",
+  "questions": [
+    { "text": "Sushi là món ăn nổi tiếng của nước nào?", "choices": ["Hàn Quốc", "Trung Quốc", "Nhật Bản", "Thái Lan"], "answer": 2 },
+    { "text": "Kim chi là món ăn truyền thống của nước nào?", "choices": ["Hàn Quốc", "Việt Nam", "Trung Quốc", "Nhật Bản"], "answer": 0 },
+    { "text": "Pizza có nguồn gốc từ quốc gia nào?", "choices": ["Pháp", "Hy Lạp", "Hoa Kỳ", "Ý"], "answer": 3 },
+    { "text": "Tom Yum là món canh nổi tiếng của nước nào?", "choices": ["Thái Lan", "Malaysia", "Ấn Độ", "Lào"], "answer": 0 },
+    { "text": "Paella là món cơm nổi tiếng của nước nào?", "choices": ["Ý", "Tây Ban Nha", "Bồ Đào Nha", "Mexico"], "answer": 1 },
+    { "text": "Trà sữa trân châu bắt nguồn từ đâu?", "choices": ["Nhật Bản", "Đài Loan", "Singapore", "Hàn Quốc"], "answer": 1 },
+    { "text": "Bánh mì Việt Nam chịu ảnh hưởng từ ẩm thực nước nào?", "choices": ["Đức", "Anh", "Mỹ", "Pháp"], "answer": 3 },
+    { "text": "Theo truyền thống, bánh chưng có hình gì?", "choices": ["Hình tam giác", "Hình vuông", "Hình tròn", "Hình trụ"], "answer": 1 },
+    { "text": "Bún bò nổi tiếng nhất gắn với địa danh nào?", "choices": ["Huế", "Hải Phòng", "Cần Thơ", "Hà Nội"], "answer": 0 },
+    { "text": "Mì Quảng là đặc sản nổi tiếng của vùng đất nào?", "choices": ["Quảng Trị", "Quảng Nam – Đà Nẵng", "Quảng Bình", "Quảng Ninh"], "answer": 1 },
+    { "text": "Cơm tấm là món ăn đặc trưng của thành phố nào?", "choices": ["Đà Lạt", "Sài Gòn (TP. Hồ Chí Minh)", "Hà Nội", "Huế"], "answer": 1 },
+    { "text": "Nước mắm truyền thống được làm chủ yếu từ nguyên liệu nào?", "choices": ["Đậu nành và muối", "Mực và giấm", "Tôm và đường", "Cá và muối"], "answer": 3 },
+    { "text": "Đậu phụ được làm từ loại hạt nào?", "choices": ["Đậu phộng", "Đậu đen", "Đậu xanh", "Đậu nành"], "answer": 3 },
+    { "text": "Sô-cô-la được làm từ hạt của cây gì?", "choices": ["Ca cao", "Điều", "Cà phê", "Dừa"], "answer": 0 },
+    { "text": "Loại gia vị nào từng được gọi là \"vàng đen\"?", "choices": ["Hạt tiêu", "Hồi", "Quế", "Gừng"], "answer": 0 }
+  ]
+}

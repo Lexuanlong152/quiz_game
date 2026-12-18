@@ -1,0 +1,26 @@
+{
+  "title": "Công nghệ & lập trình",
+  "description": "Dành cho dân IT, hoặc người hay ngồi cạnh dân IT.",
+  "questions": [
+    { "text": "Ngôn ngữ Go ban đầu được phát triển tại công ty nào?", "choices": ["Microsoft", "Google", "Apple", "Meta"], "answer": 1 },
+    { "text": "Mã trạng thái HTTP 404 có nghĩa là gì?", "choices": ["Lỗi máy chủ", "Không tìm thấy", "Không có quyền", "Thành công"], "answer": 1 },
+    { "text": "CPU là viết tắt của cụm từ nào?", "choices": ["Central Processing Unit", "Computer Personal Unit", "Central Program Utility", "Core Processing Unit"], "answer": 0 },
+    { "text": "1 byte bằng bao nhiêu bit?", "choices": ["4", "8", "16", "32"], "answer": 1 },
+    { "text": "Lệnh nào dùng để chạy test trong Go?", "choices": ["go run", "go build", "go test", "go vet"], "answer": 2 },
+    { "text": "SQL là viết tắt của cụm từ nào?", "choices": ["Structured Query Language", "Simple Query Language", "Standard Question Language", "System Query Logic"], "answer": 0 },
+    { "text": "Từ khoá nào dùng để chạy một goroutine trong Go?", "choices": ["go", "async", "thread", "spawn"], "answer": 0 },
+    { "text": "HTML dùng để làm gì?", "choices": ["Mô tả cấu trúc trang web", "Lập trình phía máy chủ", "Quản lý cơ sở dữ liệu", "Thiết kế phần cứng"], "answer": 0 },
+    { "text": "Cổng (port) mặc định của PostgreSQL là bao nhiêu?", "choices": ["3306", "5432", "6379", "27017"], "answer": 1 },
+    { "text": "Git dùng để làm gì?", "choices": ["Quản lý phiên bản mã nguồn", "Biên dịch code", "Thiết kế giao diện", "Chạy cơ sở dữ liệu"], "answer": 0 },
+    { "text": "Mã trạng thái HTTP 500 thường có nghĩa là gì?", "choices": ["Không tìm thấy", "Thành công", "Chuyển hướng", "Lỗi phía máy chủ"], "answer": 3 },
+    { "text": "Trong Git, lệnh nào tạo một nhánh mới và chuyển sang nhánh đó?", "choices": ["git branch -d", "git merge", "git switch -c", "git push"], "answer": 2 },
+    { "text": "Giao thức nào dùng để duyệt web có mã hoá?", "choices": ["HTTPS", "SMTP", "FTP", "HTTP"], "answer": 0 },
+    { "text": "Đặc điểm của RAM là gì?", "choices": ["Bộ nhớ riêng của màn hình", "Bộ nhớ chỉ đọc, giữ dữ liệu khi tắt máy", "Ổ cứng lưu trữ lâu dài", "Bộ nhớ truy cập ngẫu nhiên, mất dữ liệu khi tắt máy"], "answer": 3, "time_limit": 20 },
+    { "text": "Một chương trình Go bắt đầu chạy từ hàm nào trong package main?", "choices": ["start", "exec", "run", "main"], "answer": 3 },
+    { "text": "JSON là viết tắt của cụm từ nào?", "choices": ["Joint System Object Name", "Java Standard Object Network", "JavaScript Online Node", "JavaScript Object Notation"], "answer": 3 },
+    { "text": "Cổng (port) mặc định của HTTPS là bao nhiêu?", "choices": ["22", "80", "443", "8080"], "answer": 2 },
+    { "text": "Trong Go, kiểu dữ liệu nào dùng để lưu các cặp khoá – giá trị?", "choices": ["slice", "map", "array", "chan"], "answer": 1 },
+    { "text": "DNS dùng để làm gì?", "choices": ["Đổi tên miền thành địa chỉ IP", "Chặn virus", "Mã hoá dữ liệu", "Nén file"], "answer": 0 },
+    { "text": "Ai được xem là người phát minh ra World Wide Web?", "choices": ["Steve Jobs", "Linus Torvalds", "Tim Berners-Lee", "Bill Gates"], "answer": 2 }
+  ]
+}

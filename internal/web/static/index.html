@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#e8590c">
+  <title>Đố Nhanh</title>
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body class="play">
+  <main>
+    <header class="topbar">
+      <a class="brand" href="/">Đố Nhanh</a>
+    </header>
+    <section class="card">
+      <h1>Vào phòng chơi</h1>
+      <form action="/play.html" method="get">
+        <label>Mã phòng
+          <input class="code-input" name="code" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" required autocomplete="off" placeholder="0000" autofocus>
+        </label>
+        <button class="block big-btn" type="submit">Tiếp tục</button>
+      </form>
+      <p class="muted center mt-12">Hoặc quét mã QR trên màn hình của chủ phòng 📷</p>
+    </section>
+    <section class="card">
+      <h2 class="mt-0">Bạn là người tổ chức?</h2>
+      <p class="muted">Tạo phòng, mở trên màn hình lớn, mọi người dùng điện thoại vào chơi.</p>
+      <a class="button secondary block" href="/host.html">Tạo phòng mới</a>
+    </section>
+  </main>
+</body>
+</html>

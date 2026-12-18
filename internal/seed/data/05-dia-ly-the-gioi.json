@@ -1,0 +1,21 @@
+{
+  "title": "Địa lý thế giới",
+  "description": "Thủ đô, núi non, sông hồ và những kỳ quan khắp năm châu.",
+  "questions": [
+    { "text": "Thủ đô của Nhật Bản là thành phố nào?", "choices": ["Kyoto", "Tokyo", "Osaka", "Yokohama"], "answer": 1 },
+    { "text": "Thủ đô của Úc là thành phố nào?", "choices": ["Sydney", "Melbourne", "Canberra", "Perth"], "answer": 2 },
+    { "text": "Thủ đô của Canada là thành phố nào?", "choices": ["Vancouver", "Toronto", "Ottawa", "Montreal"], "answer": 2 },
+    { "text": "Ngọn núi cao nhất thế giới là núi nào?", "choices": ["Phú Sĩ", "K2", "Kilimanjaro", "Everest"], "answer": 3 },
+    { "text": "Sa mạc nóng lớn nhất thế giới là sa mạc nào?", "choices": ["Gobi", "Atacama", "Kalahari", "Sahara"], "answer": 3 },
+    { "text": "Quốc gia nào có diện tích lớn nhất thế giới?", "choices": ["Hoa Kỳ", "Canada", "Nga", "Trung Quốc"], "answer": 2 },
+    { "text": "Kênh đào Panama nối liền hai đại dương nào?", "choices": ["Bắc Băng Dương và Đại Tây Dương", "Thái Bình Dương và Đại Tây Dương", "Ấn Độ Dương và Thái Bình Dương", "Đại Tây Dương và Ấn Độ Dương"], "answer": 1, "time_limit": 20 },
+    { "text": "Tháp Eiffel nằm ở thành phố nào?", "choices": ["Rome", "Paris", "Berlin", "London"], "answer": 1 },
+    { "text": "Quốc gia nào có lãnh thổ đất liền hình chiếc ủng?", "choices": ["Hy Lạp", "Ý", "Tây Ban Nha", "Bồ Đào Nha"], "answer": 1 },
+    { "text": "Đường xích đạo chia Trái Đất thành hai bán cầu nào?", "choices": ["Trên và Dưới", "Bắc và Nam", "Trong và Ngoài", "Đông và Tây"], "answer": 1 },
+    { "text": "Hồ nước ngọt sâu nhất thế giới là hồ nào?", "choices": ["Titicaca", "Superior", "Baikal", "Victoria"], "answer": 2 },
+    { "text": "Thành phố nào nằm trên cả hai châu lục Á và Âu?", "choices": ["Athens", "Cairo", "Moscow", "Istanbul"], "answer": 3 },
+    { "text": "Đại dương nào nhỏ nhất thế giới?", "choices": ["Nam Đại Dương", "Bắc Băng Dương", "Ấn Độ Dương", "Đại Tây Dương"], "answer": 1 },
+    { "text": "Kim tự tháp Giza nằm ở quốc gia nào?", "choices": ["Peru", "Ai Cập", "Mexico", "Iraq"], "answer": 1 },
+    { "text": "Thác nước Niagara nằm giữa hai quốc gia nào?", "choices": ["Brazil và Argentina", "Hoa Kỳ và Canada", "Zambia và Zimbabwe", "Hoa Kỳ và Mexico"], "answer": 1 }
+  ]
+}

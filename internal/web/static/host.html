@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#e8590c">
+  <title>Chủ phòng · Đố Nhanh</title>
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main class="wide">
+    <header class="topbar">
+      <a class="brand" href="/">Đố Nhanh</a>
+      <span class="tools">
+        <button class="icon-btn" id="fullscreen" title="Toàn màn hình" aria-label="Toàn màn hình">⛶</button>
+        <button class="icon-btn" data-sound-toggle aria-label="Âm thanh"></button>
+      </span>
+    </header>
+
+    <!-- Chọn bộ câu hỏi -->
+    <section class="card" id="setup-view">
+      <h1>Tạo phòng mới</h1>
+      <form id="create-form">
+        <label>Bộ câu hỏi
+          <select id="quiz-set" required><option value="">Đang tải…</option></select>
+        </label>
+        <button class="block" type="submit" id="create-btn">Tạo phòng</button>
+        <p class="error" id="setup-error" role="alert"></p>
+      </form>
+    </section>
+
+    <!-- Phòng chờ -->
+    <section class="card" id="room-view" hidden>
+      <div class="join-box">
+        <div class="join-info">
+          <p class="muted">Quét mã QR, hoặc vào <a class="join-link" id="join-link" target="_blank" rel="noopener"></a> và nhập mã:</p>
+          <div class="room-code" id="room-code"></div>
+          <p class="hint" id="lan-hint" hidden></p>
+        </div>
+        <img class="qr" id="qr" alt="Mã QR để vào phòng" width="220" height="220">
+      </div>
+
+      <p><strong id="set-title"></strong> · <span id="question-count"></span> câu hỏi</p>
+      <p class="status"><span class="dot" id="status-dot"></span><span id="status">Đang kết nối…</span></p>
+
+      <h2>Người chơi (<span id="count">0</span>)</h2>
+      <ul class="players" id="players"></ul>
+
+      <div class="actions">
+        <button id="start" disabled>Bắt đầu</button>
+        <button class="secondary" id="close-room">Đóng phòng</button>
+      </div>
+      <p class="error" id="room-error" role="alert"></p>
+    </section>
+
+    <!-- Đang chơi: đếm ngược, câu hỏi, công bố đáp án -->
+    <section class="card" id="game-view" hidden>
+      <div class="topline">
+        <span id="q-progress"></span>
+        <span id="q-answered"></span>
+        <span class="timer-num" id="q-timer"></span>
+      </div>
+      <div class="timer-bar" id="q-bar-box"><div id="q-bar"></div></div>
+
+      <div id="starting-box" class="center" hidden>
+        <p class="muted">Chuẩn bị nào!</p>
+        <div class="big pulse" id="start-count"></div>
+      </div>
+
+      <div id="question-box" hidden>
+        <div class="question-text" id="q-text"></div>
+        <div class="choices" id="q-choices"></div>
+      </div>
+
+      <div id="reveal-box" hidden>
+        <h2>Bảng xếp hạng</h2>
+        <ol class="ranking" id="reveal-ranking"></ol>
+      </div>
+
+      <div class="actions">
+        <button id="next"></button>
+      </div>
+    </section>
+
+    <!-- Kết thúc -->
+    <section class="card" id="over-view" hidden>
+      <h1 class="center">Kết quả chung cuộc</h1>
+      <div class="podium" id="podium"></div>
+      <ol class="ranking" id="final-ranking"></ol>
+      <div class="actions">
+        <button id="play-again">Chơi lại</button>
+        <button class="secondary" id="close-room-2">Đóng phòng</button>
+      </div>
+    </section>
+  </main>
+  <script src="/fx.js"></script>
+  <script src="/host.js"></script>
+</body>
+</html>

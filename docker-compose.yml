@@ -1,0 +1,36 @@
+services:
+  # PostgreSQL. Chạy riêng service này khi dev:  docker compose up -d db
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: goapp
+      POSTGRES_PASSWORD: goapp
+      POSTGRES_DB: goapp
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data # dữ liệu được giữ lại khi tắt/xoá container
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U goapp -d goapp"]
+      interval: 2s
+      timeout: 3s
+      retries: 15
+    restart: unless-stopped
+
+  # Ứng dụng Go. Chạy cả hai:  docker compose up --build
+  api:
+    build:
+      context: .
+    ports:
+      - "8080:8080"
+    environment:
+      APP_ENV: production
+      LOG_LEVEL: info
+      DATABASE_URL: postgres://goapp:goapp@db:5432/goapp?sslmode=disable
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  pgdata:

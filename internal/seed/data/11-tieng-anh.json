@@ -1,0 +1,21 @@
+{
+  "title": "Tiếng Anh cơ bản",
+  "description": "Từ vựng và ngữ pháp tiếng Anh thường gặp.",
+  "questions": [
+    { "text": "\"Apple\" nghĩa là gì?", "choices": ["Quả táo", "Quả nho", "Quả chuối", "Quả cam"], "answer": 0 },
+    { "text": "Từ nào trái nghĩa với \"hot\"?", "choices": ["fast", "cold", "warm", "big"], "answer": 1 },
+    { "text": "Khi ai đó nói \"Thank you\", ta thường đáp lại thế nào?", "choices": ["Goodbye", "Good morning", "You're welcome", "I'm fine"], "answer": 2 },
+    { "text": "Dạng quá khứ của động từ \"go\" là gì?", "choices": ["goed", "went", "going", "gone"], "answer": 1 },
+    { "text": "\"Thứ Hai\" trong tiếng Anh là gì?", "choices": ["Friday", "Tuesday", "Sunday", "Monday"], "answer": 3 },
+    { "text": "\"Tháng Mười Hai\" trong tiếng Anh là gì?", "choices": ["December", "September", "November", "October"], "answer": 0 },
+    { "text": "Số nhiều của \"child\" là gì?", "choices": ["childrens", "childs", "childes", "children"], "answer": 3 },
+    { "text": "Số nhiều của \"mouse\" (con chuột) là gì?", "choices": ["meese", "mices", "mice", "mouses"], "answer": 2 },
+    { "text": "\"Library\" nghĩa là gì?", "choices": ["Bệnh viện", "Thư viện", "Phòng thí nghiệm", "Hiệu sách"], "answer": 1 },
+    { "text": "\"Kitchen\" là phòng nào trong nhà?", "choices": ["Phòng khách", "Phòng tắm", "Nhà bếp", "Phòng ngủ"], "answer": 2 },
+    { "text": "Chọn từ đúng: \"She ___ a student.\"", "choices": ["are", "is", "am", "be"], "answer": 1 },
+    { "text": "Dạng so sánh hơn của \"good\" là gì?", "choices": ["gooder", "better", "best", "more good"], "answer": 1 },
+    { "text": "Câu \"How old are you?\" dùng để hỏi gì?", "choices": ["Tuổi", "Sức khoẻ", "Tên", "Quê quán"], "answer": 0 },
+    { "text": "Màu \"purple\" là màu gì?", "choices": ["Hồng", "Nâu", "Tím", "Xanh lá"], "answer": 2 },
+    { "text": "Từ nào sau đây là động từ?", "choices": ["blue", "run", "table", "happy"], "answer": 1 }
+  ]
+}

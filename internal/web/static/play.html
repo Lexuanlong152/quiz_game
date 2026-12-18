@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#e8590c">
+  <title>Vào phòng · Đố Nhanh</title>
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body class="play">
+  <main>
+    <header class="topbar">
+      <a class="brand" href="/">Đố Nhanh</a>
+      <span class="tools">
+        <span class="me-tag" id="me-tag" hidden></span>
+        <button class="icon-btn" data-sound-toggle aria-label="Âm thanh"></button>
+      </span>
+    </header>
+
+    <!-- Nhập mã phòng + tên -->
+    <section class="card" id="join-view">
+      <h1>Vào phòng</h1>
+      <form id="join-form">
+        <label>Mã phòng
+          <input id="code" class="code-input" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" required autocomplete="off" placeholder="0000">
+        </label>
+        <label>Tên của bạn
+          <input id="nickname" maxlength="20" required autocomplete="nickname" enterkeyhint="go" placeholder="Ví dụ: Long">
+        </label>
+        <button class="block big-btn" type="submit" id="join-btn">Vào phòng</button>
+        <p class="error" id="join-error" role="alert"></p>
+      </form>
+    </section>
+
+    <!-- Phòng chờ -->
+    <section class="card" id="lobby-view" hidden>
+      <p class="muted">Phòng <strong id="room-code"></strong> · <span id="set-title"></span></p>
+      <h1>Chào <span id="me"></span>! 👋</h1>
+      <p class="status"><span class="dot" id="status-dot"></span><span id="status">Đang chờ chủ phòng bắt đầu…</span></p>
+      <h2>Người chơi (<span id="count">0</span>)</h2>
+      <ul class="players" id="players"></ul>
+      <div class="actions">
+        <button class="secondary" id="leave">Rời phòng</button>
+      </div>
+    </section>
+
+    <!-- Đếm ngược trước câu đầu tiên -->
+    <section class="card center" id="starting-view" hidden>
+      <p class="muted">Chuẩn bị nào!</p>
+      <div class="big pulse" id="start-count"></div>
+      <p class="muted"><span id="start-total"></span> câu hỏi</p>
+    </section>
+
+    <!-- Câu hỏi: bấm đáp án -->
+    <section class="card question-card" id="question-view" hidden>
+      <div class="topline">
+        <span id="q-progress"></span>
+        <span class="timer-num" id="q-timer"></span>
+      </div>
+      <div class="timer-bar" id="q-bar-box"><div id="q-bar"></div></div>
+      <div class="question-text" id="q-text"></div>
+      <div class="choices" id="q-choices"></div>
+    </section>
+
+    <!-- Đã trả lời / hết giờ, chờ công bố -->
+    <section class="card center" id="waiting-view" hidden>
+      <p class="muted" id="wait-progress"></p>
+      <h1 id="wait-title"></h1>
+      <div id="wait-choice"></div>
+      <p class="muted waiting-dots mt-16">Chờ mọi người trả lời</p>
+    </section>
+
+    <!-- Kết quả câu vừa rồi -->
+    <section class="card" id="result-view" hidden>
+      <div class="result" id="result-box">
+        <div class="icon" id="r-icon"></div>
+        <div class="title" id="r-title"></div>
+        <div class="points" id="r-points"></div>
+      </div>
+      <p class="center" id="r-correct"></p>
+      <div class="stats">
+        <div><span class="muted">Tổng điểm</span><strong id="r-score"></strong></div>
+        <div><span class="muted">Hạng</span><strong id="r-rank"></strong><span class="move" id="r-move"></span></div>
+      </div>
+    </section>
+
+    <!-- Kết thúc -->
+    <section class="card" id="over-view" hidden>
+      <div class="result">
+        <div class="icon" id="o-icon"></div>
+        <div class="title" id="o-title"></div>
+        <div class="points" id="o-score"></div>
+      </div>
+      <h2>Bảng xếp hạng</h2>
+      <ol class="ranking" id="o-ranking"></ol>
+      <p class="muted center mt-16">Chờ chủ phòng chơi ván mới…</p>
+    </section>
+
+    <!-- Bị mời ra / phòng đóng -->
+    <section class="card" id="end-view" hidden>
+      <h1 id="end-title"></h1>
+      <p id="end-text" class="muted"></p>
+      <a class="button" href="/play.html">Vào phòng khác</a>
+    </section>
+  </main>
+  <script src="/fx.js"></script>
+  <script src="/play.js"></script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+{
+  "title": "Cơ thể người & sức khoẻ",
+  "description": "Hiểu cơ thể mình hơn qua những câu hỏi nhanh.",
+  "questions": [
+    { "text": "Bộ xương người trưởng thành có khoảng bao nhiêu chiếc xương?", "choices": ["106", "206", "300", "412"], "answer": 1 },
+    { "text": "Cơ quan nào bơm máu đi khắp cơ thể?", "choices": ["Phổi", "Tim", "Dạ dày", "Gan"], "answer": 1 },
+    { "text": "Cơ quan lớn nhất của cơ thể người là gì?", "choices": ["Da", "Não", "Gan", "Ruột"], "answer": 0 },
+    { "text": "Xương nào dài nhất trong cơ thể người?", "choices": ["Xương sống", "Xương cánh tay", "Xương đùi", "Xương sườn"], "answer": 2 },
+    { "text": "Người trưởng thành có tối đa bao nhiêu chiếc răng vĩnh viễn (kể cả răng khôn)?", "choices": ["20", "28", "32", "36"], "answer": 2 },
+    { "text": "Nhóm máu nào thường được gọi là \"nhóm máu cho\" (có thể cho các nhóm khác)?", "choices": ["B", "O", "A", "AB"], "answer": 1 },
+    { "text": "Da tạo ra loại vitamin nào khi tiếp xúc với ánh nắng?", "choices": ["Vitamin A", "Vitamin D", "Vitamin K", "Vitamin B12"], "answer": 1 },
+    { "text": "Thiếu vitamin C trong thời gian dài có thể gây bệnh gì?", "choices": ["Bệnh còi xương", "Bệnh quáng gà", "Bệnh bướu cổ", "Bệnh scorbut (hoại huyết)"], "answer": 3 },
+    { "text": "Chức năng chính của hồng cầu là gì?", "choices": ["Chống vi khuẩn", "Làm đông máu", "Tiêu hoá thức ăn", "Vận chuyển oxy"], "answer": 3 },
+    { "text": "Loại tế bào máu nào giúp cơ thể chống lại vi khuẩn?", "choices": ["Hồng cầu", "Tế bào thần kinh", "Tiểu cầu", "Bạch cầu"], "answer": 3 },
+    { "text": "Cơ quan nào lọc máu và tạo ra nước tiểu?", "choices": ["Phổi", "Gan", "Thận", "Tim"], "answer": 2 },
+    { "text": "Bộ phận nào điều khiển mọi hoạt động của cơ thể?", "choices": ["Dạ dày", "Tim", "Não", "Phổi"], "answer": 2 },
+    { "text": "Thân nhiệt bình thường của người khoảng bao nhiêu độ C?", "choices": ["35", "37", "39", "40"], "answer": 1 },
+    { "text": "Phổi giúp cơ thể làm gì?", "choices": ["Lọc máu", "Điều khiển cơ thể", "Lấy oxy và thải khí cacbonic", "Tiêu hoá thức ăn"], "answer": 2 },
+    { "text": "Người trưởng thành nên ngủ khoảng bao nhiêu giờ mỗi đêm?", "choices": ["3–4 giờ", "5–6 giờ", "7–9 giờ", "11–12 giờ"], "answer": 2 }
+  ]
+}

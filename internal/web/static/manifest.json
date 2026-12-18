@@ -1,0 +1,14 @@
+{
+  "name": "Đố Nhanh",
+  "short_name": "Đố Nhanh",
+  "description": "Trò chơi đố vui realtime: chủ phòng chiếu câu hỏi, mọi người trả lời bằng điện thoại.",
+  "lang": "vi",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f4f1ea",
+  "theme_color": "#e8590c",
+  "icons": [
+    { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

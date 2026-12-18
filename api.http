@@ -1,0 +1,93 @@
+### Gửi request thử bằng extension "REST Client" (VS Code) hoặc HTTP client của JetBrains.
+@base = http://localhost:8080
+# ADMIN_TOKEN: khi dev mà không đặt ADMIN_TOKEN thì API quản trị mở sẵn, token gửi kèm không ảnh hưởng gì.
+@token = dev-admin-token-change-me
+
+### Health check (kiểm tra cả kết nối database)
+GET {{base}}/healthz
+
+############ BỘ CÂU HỎI ############
+
+### Danh sách bộ câu hỏi (công khai, không cần token, không chứa đáp án)
+GET {{base}}/api/v1/quiz-sets
+
+### Xem một bộ, kèm toàn bộ câu hỏi
+GET {{base}}/api/v1/quiz-sets/1
+Authorization: Bearer {{token}}
+
+### Tạo bộ câu hỏi
+POST {{base}}/api/v1/quiz-sets
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{"title": "Hiểu lớp mình", "description": "Chỉ người trong lớp mới trả lời được"}
+
+### Sửa bộ câu hỏi
+PATCH {{base}}/api/v1/quiz-sets/1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{"description": "Mô tả mới"}
+
+### Xoá bộ câu hỏi (câu hỏi bên trong bị xoá theo)
+DELETE {{base}}/api/v1/quiz-sets/4
+Authorization: Bearer {{token}}
+
+############ CÂU HỎI ############
+
+### Danh sách câu hỏi của bộ 1
+GET {{base}}/api/v1/quiz-sets/1/questions
+Authorization: Bearer {{token}}
+
+### Thêm câu hỏi vào bộ 1 (answer là vị trí đáp án đúng, bắt đầu từ 0)
+POST {{base}}/api/v1/quiz-sets/1/questions
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "text": "Ngôn ngữ nào đang được dùng để viết app này?",
+  "choices": ["PHP", "Go", "Python", "Java"],
+  "answer": 1,
+  "time_limit": 10
+}
+
+### Xem một câu hỏi
+GET {{base}}/api/v1/questions/1
+Authorization: Bearer {{token}}
+
+### Sửa câu hỏi
+PATCH {{base}}/api/v1/questions/1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{"time_limit": 20}
+
+### Xoá câu hỏi
+DELETE {{base}}/api/v1/questions/31
+Authorization: Bearer {{token}}
+
+############ PHÒNG CHƠI ############
+# Phần WebSocket thử bằng trình duyệt: http://localhost:8080/host.html
+
+### Tạo phòng cho bộ câu hỏi 1
+POST {{base}}/api/v1/rooms
+Content-Type: application/json
+
+{"quiz_set_id": 1}
+
+### Xem phòng (thay mã phòng), kèm join_url
+GET {{base}}/api/v1/rooms/1234
+
+### Ảnh mã QR để vào phòng (mở link này trên trình duyệt để xem ảnh)
+GET {{base}}/api/v1/rooms/1234/qr.svg
+
+############ TASK (bản cũ, lưu trong RAM) ############
+
+### Danh sách task
+GET {{base}}/api/v1/tasks
+
+### Tạo task
+POST {{base}}/api/v1/tasks
+Content-Type: application/json
+
+{"title": "Học Go"}

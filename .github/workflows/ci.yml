@@ -1,0 +1,119 @@
+name: CI/CD
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch: # nút "Run workflow" trên tab Actions: deploy lại bản đang ở main
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: goapp
+          POSTGRES_PASSWORD: goapp
+          POSTGRES_DB: goapp
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U goapp -d goapp"
+          --health-interval 2s
+          --health-timeout 3s
+          --health-retries 15
+    env:
+      TEST_DATABASE_URL: postgres://goapp:goapp@localhost:5432/goapp?sslmode=disable
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - run: go vet ./...
+      - run: go test -race -count=1 ./...
+      - run: go build ./cmd/...
+
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - uses: golangci/golangci-lint-action@v8
+        with:
+          version: latest
+
+  docker:
+    runs-on: ubuntu-latest
+    needs: test
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t goapp:ci .
+      # Kiểm tra file docker-compose.prod.yml hợp lệ (với giá trị giả cho các biến bắt buộc).
+      - run: docker compose -f docker-compose.prod.yml config --quiet
+        env:
+          DOMAIN: ci.example.com
+          POSTGRES_PASSWORD: ci-only
+
+  # Deploy lên server: build image, đẩy lên ghcr.io, rồi SSH vào server để chạy bản mới.
+  # Chỉ chạy khi: là nhánh main (không phải pull request), các job trên đều qua, và đã đặt
+  # variable DEPLOY_HOST. Chưa cấu hình thì job này tự bỏ qua. Hướng dẫn: docs/DEPLOY.md.
+  deploy:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && vars.DEPLOY_HOST != ''
+    needs: [test, lint, docker]
+    runs-on: ubuntu-latest
+    environment: production
+    concurrency:
+      group: deploy-production # không cho hai lần deploy chạy chồng lên nhau
+      cancel-in-progress: false
+    permissions:
+      contents: read
+      packages: write # để đẩy image lên ghcr.io
+    env:
+      DEPLOY_HOST: ${{ vars.DEPLOY_HOST }}
+      DEPLOY_USER: ${{ vars.DEPLOY_USER || 'ubuntu' }}
+      DEPLOY_DIR: ${{ vars.DEPLOY_DIR || 'donhanh' }} # tính từ thư mục home trên server
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build và đẩy image lên ghcr.io
+        run: |
+          IMAGE="ghcr.io/${GITHUB_REPOSITORY,,}:${GITHUB_SHA::12}"
+          echo "IMAGE=$IMAGE" >> "$GITHUB_ENV"
+          echo "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          docker build -t "$IMAGE" --build-arg VERSION="${GITHUB_SHA::12}" \
+            --label org.opencontainers.image.source="https://github.com/$GITHUB_REPOSITORY" .
+          docker push "$IMAGE"
+
+      - name: Chuẩn bị SSH
+        env:
+          SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          KNOWN_HOSTS: ${{ vars.DEPLOY_KNOWN_HOSTS }}
+        run: |
+          if [ -z "$SSH_KEY" ] || [ -z "$KNOWN_HOSTS" ]; then
+            echo "::error::Thiếu secret DEPLOY_SSH_KEY hoặc variable DEPLOY_KNOWN_HOSTS (xem docs/DEPLOY.md)"
+            exit 1
+          fi
+          mkdir -p ~/.ssh && chmod 700 ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy_key && chmod 600 ~/.ssh/deploy_key
+          # Chỉ tin đúng khoá của server mình, chống bị giả mạo server.
+          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+          cat >> ~/.ssh/config <<EOF
+          Host server
+            HostName $DEPLOY_HOST
+            User $DEPLOY_USER
+            IdentityFile ~/.ssh/deploy_key
+            StrictHostKeyChecking yes
+          EOF
+
+      - name: Chép cấu hình lên server
+        run: |
+          ssh server "mkdir -p '$DEPLOY_DIR/deploy'"
+          scp docker-compose.prod.yml "server:$DEPLOY_DIR/"
+          scp deploy/Caddyfile deploy/remote-deploy.sh "server:$DEPLOY_DIR/deploy/"
+
+      - name: Chạy bản mới trên server
+        run: echo "$GH_TOKEN" | ssh server "GHCR_USER='$GITHUB_ACTOR' bash '$DEPLOY_DIR/deploy/remote-deploy.sh' '$IMAGE'"

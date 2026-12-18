@@ -1,0 +1,12 @@
+.git
+.github
+.vscode
+bin
+coverage.*
+*.md
+.env
+.env.*
+Dockerfile
+docker-compose*.yml
+deploy
+docs

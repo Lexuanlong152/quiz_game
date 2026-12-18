@@ -1,0 +1,21 @@
+{
+  "title": "Thể thao",
+  "description": "Luật chơi, con số và những điều thú vị của thể thao.",
+  "questions": [
+    { "text": "Mỗi đội bóng đá có bao nhiêu cầu thủ trên sân (kể cả thủ môn)?", "choices": ["9", "10", "11", "12"], "answer": 2 },
+    { "text": "Một trận bóng đá chính thức có hai hiệp, mỗi hiệp bao nhiêu phút?", "choices": ["30", "40", "45", "60"], "answer": 2 },
+    { "text": "Môn thể thao nào được mệnh danh là \"môn thể thao vua\"?", "choices": ["Quần vợt", "Bóng rổ", "Bóng đá", "Cờ vua"], "answer": 2 },
+    { "text": "Trong bóng đá, cầu thủ nhận thẻ đỏ thì sao?", "choices": ["Được đá phạt đền", "Bị truất quyền thi đấu", "Được thay người", "Bị cảnh cáo nhưng vẫn đá tiếp"], "answer": 1 },
+    { "text": "Biểu tượng Olympic gồm bao nhiêu vòng tròn?", "choices": ["4", "5", "6", "7"], "answer": 1 },
+    { "text": "Ở Thế vận hội, người về nhì nhận huy chương gì?", "choices": ["Đồng", "Bạch kim", "Vàng", "Bạc"], "answer": 3 },
+    { "text": "Cự ly chạy marathon chính thức dài khoảng bao nhiêu km?", "choices": ["10 km", "21,1 km", "42,195 km", "50 km"], "answer": 2 },
+    { "text": "Trong cờ vua, quân nào chỉ đi theo đường chéo?", "choices": ["Mã", "Tượng", "Vua", "Xe"], "answer": 1 },
+    { "text": "Khi bắt đầu ván cờ vua, mỗi bên có bao nhiêu quân?", "choices": ["12", "16", "18", "20"], "answer": 1 },
+    { "text": "Trong bóng rổ, cú ném thành công từ ngoài vạch ba điểm được bao nhiêu điểm?", "choices": ["1", "2", "3", "4"], "answer": 2 },
+    { "text": "Trong bóng chuyền trong nhà, mỗi đội có bao nhiêu người trên sân?", "choices": ["5", "6", "7", "11"], "answer": 1 },
+    { "text": "Quần vợt dùng cách đếm điểm nào trong một game?", "choices": ["1, 2, 3, 4", "10, 20, 30, 40", "0, 15, 30, 40", "5, 10, 15, 20"], "answer": 2 },
+    { "text": "Môn võ nào có nguồn gốc từ Việt Nam?", "choices": ["Taekwondo", "Judo", "Karate", "Vovinam"], "answer": 3 },
+    { "text": "SEA Games là đại hội thể thao của khu vực nào?", "choices": ["Trung Đông", "Châu Âu", "Nam Mỹ", "Đông Nam Á"], "answer": 3 },
+    { "text": "Thế vận hội Olympic thời hiện đại lần đầu tiên được tổ chức ở đâu (năm 1896)?", "choices": ["London", "Rome", "Paris", "Athens"], "answer": 3 }
+  ]
+}

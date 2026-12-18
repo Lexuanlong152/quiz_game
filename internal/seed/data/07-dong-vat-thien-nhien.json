@@ -1,0 +1,21 @@
+{
+  "title": "Động vật & thiên nhiên",
+  "description": "Thế giới muôn loài và những điều bất ngờ của tự nhiên.",
+  "questions": [
+    { "text": "Động vật nào lớn nhất từng sống trên Trái Đất?", "choices": ["Cá mập voi", "Cá voi xanh", "Khủng long bạo chúa", "Voi châu Phi"], "answer": 1 },
+    { "text": "Động vật trên cạn chạy nhanh nhất là con gì?", "choices": ["Báo săn (báo gêpa)", "Ngựa", "Sư tử", "Linh dương"], "answer": 0 },
+    { "text": "Cá heo thuộc lớp động vật nào?", "choices": ["Thú", "Cá", "Bò sát", "Lưỡng cư"], "answer": 0 },
+    { "text": "Ếch thuộc lớp động vật nào?", "choices": ["Lưỡng cư", "Thú", "Bò sát", "Cá"], "answer": 0 },
+    { "text": "Con vật nào có cổ dài nhất?", "choices": ["Ngựa", "Lạc đà", "Đà điểu", "Hươu cao cổ"], "answer": 3 },
+    { "text": "Chim cánh cụt sống chủ yếu ở bán cầu nào?", "choices": ["Bán cầu Nam", "Khắp nơi như nhau", "Bán cầu Bắc", "Chỉ ở đường xích đạo"], "answer": 0 },
+    { "text": "Thức ăn chủ yếu của gấu trúc khổng lồ là gì?", "choices": ["Cá", "Mật ong", "Thịt", "Tre, trúc"], "answer": 3 },
+    { "text": "Con nhện có bao nhiêu chân?", "choices": ["4", "6", "8", "10"], "answer": 2 },
+    { "text": "Côn trùng trưởng thành có bao nhiêu chân?", "choices": ["4", "6", "8", "10"], "answer": 1 },
+    { "text": "Loài chim nào lớn nhất thế giới hiện nay?", "choices": ["Hồng hạc", "Chim cánh cụt hoàng đế", "Đại bàng", "Đà điểu"], "answer": 3 },
+    { "text": "Loài vật nào nổi tiếng với khả năng đổi màu da để ngụy trang?", "choices": ["Thỏ", "Rắn", "Rùa", "Tắc kè hoa"], "answer": 3 },
+    { "text": "Bạch tuộc có bao nhiêu trái tim?", "choices": ["1", "2", "3", "4"], "answer": 2 },
+    { "text": "Cây nào sau đây thuộc nhóm cây hạt trần?", "choices": ["Cây thông", "Cây xoài", "Cây hoa hồng", "Cây lúa"], "answer": 0 },
+    { "text": "Khu rừng mưa nhiệt đới lớn nhất thế giới là rừng nào?", "choices": ["Rừng Borneo", "Rừng Congo", "Rừng Amazon", "Rừng Cúc Phương"], "answer": 2 },
+    { "text": "Con vật nào là động vật có vú biết bay?", "choices": ["Dơi", "Sóc", "Chuồn chuồn", "Chim sẻ"], "answer": 0 }
+  ]
+}

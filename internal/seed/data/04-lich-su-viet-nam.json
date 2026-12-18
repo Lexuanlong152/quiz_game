@@ -1,0 +1,21 @@
+{
+  "title": "Lịch sử Việt Nam",
+  "description": "Từ thời dựng nước đến thời hiện đại.",
+  "questions": [
+    { "text": "Theo truyền thuyết, nhà nước đầu tiên của người Việt là nước nào?", "choices": ["Văn Lang", "Đại Cồ Việt", "Âu Lạc", "Đại Việt"], "answer": 0 },
+    { "text": "Thành Cổ Loa gắn với vị vua nào?", "choices": ["Hùng Vương", "An Dương Vương", "Lý Nam Đế", "Đinh Bộ Lĩnh"], "answer": 1 },
+    { "text": "Hai Bà Trưng khởi nghĩa (năm 40) chống lại ách đô hộ của triều đại nào?", "choices": ["Nhà Minh", "Nhà Tống", "Nhà Thanh", "Nhà Đông Hán"], "answer": 3 },
+    { "text": "Ai lãnh đạo quân dân đánh tan quân Nam Hán trên sông Bạch Đằng năm 938?", "choices": ["Ngô Quyền", "Lý Thường Kiệt", "Lê Hoàn", "Trần Hưng Đạo"], "answer": 0 },
+    { "text": "Trong trận Bạch Đằng năm 938, Ngô Quyền đã dùng cách gì để đánh thuyền giặc?", "choices": ["Đốt thuyền bằng tên lửa", "Dùng voi chiến", "Cắm cọc gỗ đầu bịt sắt dưới lòng sông", "Đào hầm chông trên bờ"], "answer": 2, "time_limit": 20 },
+    { "text": "Ai dẹp loạn 12 sứ quân, thống nhất đất nước và lập ra nhà Đinh?", "choices": ["Đinh Bộ Lĩnh", "Lê Hoàn", "Lý Công Uẩn", "Ngô Quyền"], "answer": 0 },
+    { "text": "Năm 1010, vua Lý Thái Tổ dời đô từ Hoa Lư về đâu?", "choices": ["Đại La (Thăng Long)", "Cổ Loa", "Phú Xuân", "Tây Đô"], "answer": 0 },
+    { "text": "Bài thơ \"Nam quốc sơn hà\" gắn với cuộc kháng chiến chống quân nào?", "choices": ["Quân Tống", "Quân Nguyên – Mông", "Quân Minh", "Quân Thanh"], "answer": 0 },
+    { "text": "Văn Miếu (Hà Nội) được xây dựng vào năm 1070 dưới triều đại nào?", "choices": ["Nhà Trần", "Nhà Lý", "Nhà Hậu Lê", "Nhà Nguyễn"], "answer": 1 },
+    { "text": "Ai là người chỉ huy trận Bạch Đằng năm 1288, đánh tan quân Nguyên?", "choices": ["Ngô Quyền", "Trần Hưng Đạo", "Nguyễn Huệ", "Lê Lợi"], "answer": 1 },
+    { "text": "\"Bình Ngô đại cáo\" do ai soạn thảo?", "choices": ["Nguyễn Trãi", "Nguyễn Du", "Lê Lợi", "Lý Thường Kiệt"], "answer": 0 },
+    { "text": "Vua Quang Trung đại phá quân Thanh vào dịp nào?", "choices": ["Năm 1802", "Tết Mậu Thân (1968)", "Tết Kỷ Dậu (1789)", "Năm 1428"], "answer": 2 },
+    { "text": "Vị vua cuối cùng của triều Nguyễn, cũng là của chế độ quân chủ Việt Nam, là ai?", "choices": ["Bảo Đại", "Duy Tân", "Khải Định", "Hàm Nghi"], "answer": 0 },
+    { "text": "Hiệp định nào được ký năm 1954, chấm dứt chiến tranh ở Đông Dương?", "choices": ["Hiệp ước Nhâm Tuất", "Hiệp ước Patenôtre", "Hiệp định Genève", "Hiệp định Paris"], "answer": 2 },
+    { "text": "Hiệp định Paris về chấm dứt chiến tranh ở Việt Nam được ký vào năm nào?", "choices": ["1968", "1972", "1973", "1975"], "answer": 2 }
+  ]
+}

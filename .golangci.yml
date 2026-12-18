@@ -1,0 +1,25 @@
+version: "2"
+
+linters:
+  enable:
+    - bodyclose
+    - errorlint
+    - gosec
+    - misspell
+    - noctx
+    - revive
+    - unconvert
+  exclusions:
+    rules:
+      # File test: bỏ qua các kiểm tra chỉ quan trọng với code chạy thật
+      # (đóng response body, truyền context, kiểm tra lỗi khi dọn dẹp, cảnh báo bảo mật).
+      - path: _test\.go
+        linters: [bodyclose, errcheck, gosec, noctx]
+      # Không bắt buộc comment cho từng method exported: tên method đã đủ rõ nghĩa.
+      - linters: [revive]
+        text: "^exported: exported method"
+
+formatters:
+  enable:
+    - gofmt
+    - goimports

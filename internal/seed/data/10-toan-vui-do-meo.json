@@ -1,0 +1,21 @@
+{
+  "title": "Toán vui & đố mẹo",
+  "description": "Tính nhẩm nhanh và vài câu đố mẹo để cả phòng cùng bật cười.",
+  "questions": [
+    { "text": "Số nguyên tố nhỏ nhất là số nào?", "choices": ["0", "1", "2", "3"], "answer": 2 },
+    { "text": "7 × 8 bằng bao nhiêu?", "choices": ["48", "54", "56", "64"], "answer": 2 },
+    { "text": "Căn bậc hai của 144 là bao nhiêu?", "choices": ["11", "12", "13", "14"], "answer": 1 },
+    { "text": "15% của 200 là bao nhiêu?", "choices": ["15", "20", "30", "35"], "answer": 2 },
+    { "text": "Tổng ba góc trong một tam giác bằng bao nhiêu độ?", "choices": ["90", "180", "270", "360"], "answer": 1 },
+    { "text": "Số Pi (π) xấp xỉ bằng bao nhiêu?", "choices": ["1,41", "2,71", "3,14", "3,41"], "answer": 2 },
+    { "text": "Hình vuông có cạnh 5 cm thì diện tích bằng bao nhiêu?", "choices": ["10 cm²", "20 cm²", "25 cm²", "50 cm²"], "answer": 2 },
+    { "text": "Một ngày có bao nhiêu phút?", "choices": ["1000", "1200", "1440", "3600"], "answer": 2 },
+    { "text": "Số La Mã \"MMXXVI\" là số nào?", "choices": ["1926", "2016", "2024", "2026"], "answer": 3, "time_limit": 20 },
+    { "text": "Số tiếp theo của dãy 1, 1, 2, 3, 5, 8, ... là số nào?", "choices": ["11", "12", "13", "16"], "answer": 2, "time_limit": 20 },
+    { "text": "Hôm nay là thứ Hai thì 10 ngày nữa là thứ mấy?", "choices": ["Thứ Tư", "Thứ Sáu", "Thứ Hai", "Thứ Năm"], "answer": 3, "time_limit": 20 },
+    { "text": "Khối hình nào có 6 mặt đều là hình vuông?", "choices": ["Hình chóp", "Hình trụ", "Hình cầu", "Hình lập phương"], "answer": 3 },
+    { "text": "Đố mẹo: Con gà trống đẻ một quả trứng trên nóc nhà, quả trứng lăn về phía nào?", "choices": ["Phía Đông", "Lăn xuống giữa sân", "Gà trống không đẻ trứng", "Phía Tây"], "answer": 2 },
+    { "text": "Đố mẹo: Cái gì càng lấy đi nhiều thì càng to ra?", "choices": ["Chiếc bánh", "Đống cát", "Quả bóng", "Cái hố"], "answer": 3 },
+    { "text": "Đố mẹo: Tháng nào trong năm có 28 ngày?", "choices": ["Chỉ tháng Hai", "Tháng nào cũng có", "Tháng Hai năm nhuận", "Không có tháng nào"], "answer": 1 }
+  ]
+}

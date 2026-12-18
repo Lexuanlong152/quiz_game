@@ -1,0 +1,26 @@
+{
+  "title": "Việt Nam quê hương tôi",
+  "description": "Lịch sử, địa lý và văn hoá Việt Nam.",
+  "questions": [
+    { "text": "Thủ đô của Việt Nam là thành phố nào?", "choices": ["TP. Hồ Chí Minh", "Hà Nội", "Huế", "Đà Nẵng"], "answer": 1 },
+    { "text": "Đỉnh núi nào cao nhất Việt Nam?", "choices": ["Fansipan", "Pu Ta Leng", "Bạch Mộc Lương Tử", "Tây Côn Lĩnh"], "answer": 0 },
+    { "text": "Vịnh Hạ Long thuộc tỉnh nào?", "choices": ["Hải Phòng", "Quảng Ninh", "Thái Bình", "Nam Định"], "answer": 1 },
+    { "text": "Con sông nào chảy qua Việt Nam và đổ ra biển qua nhiều cửa, nên còn được gọi là sông Cửu Long?", "choices": ["Sông Hồng", "Sông Đà", "Sông Mê Kông", "Sông Đồng Nai"], "answer": 2, "time_limit": 20 },
+    { "text": "Chiến thắng Điện Biên Phủ diễn ra vào năm nào?", "choices": ["1945", "1954", "1968", "1975"], "answer": 1 },
+    { "text": "Món nào sau đây là đặc sản Hà Nội, ăn kèm chả nướng?", "choices": ["Bún chả", "Bún bò", "Cao lầu", "Hủ tiếu"], "answer": 0 },
+    { "text": "Kinh thành Huế là kinh đô của triều đại nào?", "choices": ["Nhà Lý", "Nhà Trần", "Nhà Hậu Lê", "Nhà Nguyễn"], "answer": 3 },
+    { "text": "Đường bờ biển Việt Nam dài khoảng bao nhiêu km?", "choices": ["1.650 km", "2.100 km", "3.260 km", "5.000 km"], "answer": 2 },
+    { "text": "Ai là tác giả bài Quốc ca \"Tiến quân ca\"?", "choices": ["Văn Cao", "Trịnh Công Sơn", "Phạm Tuyên", "Hoàng Việt"], "answer": 0 },
+    { "text": "Ngày Quốc khánh Việt Nam là ngày nào?", "choices": ["30/4", "2/9", "1/5", "19/8"], "answer": 1 },
+    { "text": "Hồ Hoàn Kiếm gắn với truyền thuyết trả gươm thần của vị vua nào?", "choices": ["Lê Lợi (Lê Thái Tổ)", "Trần Nhân Tông", "Quang Trung", "Lý Thái Tổ"], "answer": 0 },
+    { "text": "Trang phục truyền thống nổi tiếng của phụ nữ Việt Nam là gì?", "choices": ["Áo dài", "Hanbok", "Sari", "Kimono"], "answer": 0 },
+    { "text": "Hang động tự nhiên lớn nhất thế giới, được phát hiện ở Việt Nam, có tên là gì?", "choices": ["Hang Sơn Đoòng", "Động Thiên Đường", "Hang Én", "Động Phong Nha"], "answer": 0, "time_limit": 20 },
+    { "text": "Tết Nguyên Đán được tính theo lịch nào?", "choices": ["Lịch Hồi giáo", "Dương lịch", "Lịch Phật giáo", "Âm lịch"], "answer": 3 },
+    { "text": "Ngày Giải phóng miền Nam, thống nhất đất nước là ngày nào?", "choices": ["2/9/1945", "7/5/1954", "30/4/1975", "19/12/1946"], "answer": 2 },
+    { "text": "Ai đọc bản Tuyên ngôn Độc lập khai sinh nước Việt Nam Dân chủ Cộng hòa?", "choices": ["Phạm Văn Đồng", "Chủ tịch Hồ Chí Minh", "Đại tướng Võ Nguyên Giáp", "Trường Chinh"], "answer": 1 },
+    { "text": "Đô thị cổ Hội An được UNESCO công nhận là Di sản văn hóa thế giới vào năm nào?", "choices": ["1993", "1999", "2003", "2010"], "answer": 1, "time_limit": 20 },
+    { "text": "Đèo nào được mệnh danh là \"Thiên hạ đệ nhất hùng quan\"?", "choices": ["Đèo Ngang", "Đèo Hải Vân", "Đèo Mã Pí Lèng", "Đèo Pha Đin"], "answer": 1 },
+    { "text": "Nhạc cụ dân tộc nào chỉ có một dây?", "choices": ["Đàn bầu", "Đàn tranh", "Đàn tỳ bà", "Đàn nguyệt"], "answer": 0 },
+    { "text": "Cố đô Hoa Lư là kinh đô của những triều đại nào?", "choices": ["Nhà Đinh và nhà Tiền Lê", "Nhà Hồ và nhà Hậu Lê", "Nhà Lý và nhà Trần", "Nhà Tây Sơn và nhà Nguyễn"], "answer": 0, "time_limit": 20 }
+  ]
+}

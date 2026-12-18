@@ -1,0 +1,21 @@
+{
+  "title": "Khoa học tự nhiên",
+  "description": "Vật lý, hoá học, thiên văn: những điều thú vị quanh ta.",
+  "questions": [
+    { "text": "Công thức hoá học của nước là gì?", "choices": ["H₂O", "O₂", "NaCl", "CO₂"], "answer": 0 },
+    { "text": "Tốc độ ánh sáng trong chân không xấp xỉ bao nhiêu?", "choices": ["300 km/s", "30.000 km/s", "300.000 km/s", "3.000.000 km/s"], "answer": 2 },
+    { "text": "Hạt nào mang điện tích âm trong nguyên tử?", "choices": ["Proton", "Electron", "Nơtron", "Hạt nhân"], "answer": 1 },
+    { "text": "Cây xanh hấp thụ khí nào để quang hợp?", "choices": ["Cacbonic (CO₂)", "Oxy (O₂)", "Nitơ (N₂)", "Hiđro (H₂)"], "answer": 0 },
+    { "text": "0 độ C bằng bao nhiêu độ F?", "choices": ["0", "32", "100", "212"], "answer": 1 },
+    { "text": "Ai là người đề xuất thuyết tương đối?", "choices": ["Isaac Newton", "Nikola Tesla", "Galileo Galilei", "Albert Einstein"], "answer": 3 },
+    { "text": "Nguyên tố nào phổ biến nhất trong vũ trụ?", "choices": ["Heli", "Sắt", "Hiđro", "Oxy"], "answer": 2 },
+    { "text": "Âm thanh không thể truyền được trong môi trường nào?", "choices": ["Nước", "Kim loại", "Chân không", "Không khí"], "answer": 2 },
+    { "text": "Nước tinh khiết ở 25°C có độ pH bằng bao nhiêu?", "choices": ["0", "5", "7", "14"], "answer": 2 },
+    { "text": "Đơn vị đo lực trong hệ SI là gì?", "choices": ["Paxcan (Pa)", "Jun (J)", "Niutơn (N)", "Oát (W)"], "answer": 2 },
+    { "text": "Trái Đất quay một vòng quanh Mặt Trời mất khoảng bao lâu?", "choices": ["24 giờ", "30 ngày", "100 ngày", "365 ngày"], "answer": 3 },
+    { "text": "Hành tinh nào được gọi là \"hành tinh đỏ\"?", "choices": ["Sao Thủy", "Sao Mộc", "Sao Kim", "Sao Hỏa"], "answer": 3 },
+    { "text": "Kim cương được cấu tạo từ nguyên tố nào?", "choices": ["Sắt", "Canxi", "Silic", "Cacbon"], "answer": 3 },
+    { "text": "Ai là người phát biểu định luật vạn vật hấp dẫn?", "choices": ["Marie Curie", "Isaac Newton", "Charles Darwin", "Albert Einstein"], "answer": 1 },
+    { "text": "Mặt Trăng là gì của Trái Đất?", "choices": ["Ngôi sao", "Sao chổi", "Hành tinh", "Vệ tinh tự nhiên"], "answer": 3 }
+  ]
+}

@@ -1,0 +1,17 @@
+# Build output
+/bin/
+*.exe
+*.test
+*.out
+coverage.*
+
+# Env
+.env
+.env.*
+!.env.example
+!.env.prod.example
+
+# IDE / OS
+.idea/
+.DS_Store
+Thumbs.db

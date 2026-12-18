@@ -1,0 +1,73 @@
+# Chạy thật trên server (VPS):
+#   docker compose -f docker-compose.prod.yml up -d --build
+# Cấu hình lấy từ file .env cùng thư mục: chép .env.prod.example thành .env rồi điền vào.
+# Hướng dẫn đầy đủ: docs/DEPLOY.md
+#
+# Tên project riêng ("donhanh"), để không đụng các container của docker-compose.yml dùng khi dev.
+name: donhanh
+
+services:
+  # Cửa ngõ duy nhất mở ra Internet (cổng 80, 443). Lo HTTPS rồi chuyển request vào api.
+  caddy:
+    image: caddy:2-alpine
+    ports:
+      - "${HTTP_PORT:-80}:80"
+      - "${HTTPS_PORT:-443}:443"
+      - "${HTTPS_PORT:-443}:443/udp" # HTTP/3
+    environment:
+      DOMAIN: ${DOMAIN:?Hay dat DOMAIN trong file .env}
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data # chứng chỉ HTTPS: giữ lại để không phải xin lại mỗi lần khởi động
+      - caddy_config:/config
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: unless-stopped
+
+  # App Go. Không mở cổng ra ngoài: chỉ Caddy gọi vào được, nên tin X-Forwarded-For là an toàn.
+  api:
+    build: .
+    # Mặc định build ngay trên server. GitHub Actions đặt API_IMAGE (trong .env) thành image đã build sẵn trên ghcr.io.
+    image: ${API_IMAGE:-donhanh-api}
+    environment:
+      APP_ENV: production
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+      DATABASE_URL: postgres://donhanh:${POSTGRES_PASSWORD:?Hay dat POSTGRES_PASSWORD trong file .env}@db:5432/donhanh?sslmode=disable
+      PUBLIC_URL: ${PUBLIC_URL:-https://${DOMAIN}}
+      ADMIN_TOKEN: ${ADMIN_TOKEN:-}
+      TRUST_PROXY: "true"
+    healthcheck:
+      test: ["CMD", "/api", "healthcheck"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+    logging:
+      driver: json-file
+      options: { max-size: "10m", max-file: "3" } # không để log đầy ổ cứng
+
+  # PostgreSQL. Không mở cổng ra ngoài: chỉ api (trong cùng mạng Docker) kết nối được.
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: donhanh
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Hay dat POSTGRES_PASSWORD trong file .env}
+      POSTGRES_DB: donhanh
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U donhanh -d donhanh"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+
+volumes:
+  pgdata:
+  caddy_data:
+  caddy_config:

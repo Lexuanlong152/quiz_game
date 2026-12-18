@@ -1,0 +1,17 @@
+# Caddy đứng trước app Go:
+#  - tự xin và tự gia hạn chứng chỉ HTTPS miễn phí từ Let's Encrypt cho {$DOMAIN};
+#  - tự chuyển http:// sang https://;
+#  - chuyển tiếp mọi request (kể cả WebSocket) vào app, kèm header X-Forwarded-For chứa IP thật.
+# DOMAIN lấy từ biến môi trường (file .env). Với DOMAIN=localhost, Caddy dùng chứng chỉ tự ký để thử trên máy.
+
+{$DOMAIN} {
+	encode zstd gzip
+
+	header {
+		# Bắt trình duyệt luôn dùng HTTPS cho domain này trong 1 năm.
+		Strict-Transport-Security "max-age=31536000"
+		-Server
+	}
+
+	reverse_proxy api:8080
+}

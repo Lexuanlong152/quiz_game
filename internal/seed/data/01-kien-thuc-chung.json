@@ -1,0 +1,26 @@
+{
+  "title": "Kiến thức chung",
+  "description": "Khởi động nhẹ nhàng với những câu hỏi ai cũng có thể đoán.",
+  "questions": [
+    { "text": "Hành tinh nào gần Mặt Trời nhất?", "choices": ["Sao Thủy", "Sao Kim", "Trái Đất", "Sao Hỏa"], "answer": 0 },
+    { "text": "Đại dương nào lớn nhất thế giới?", "choices": ["Đại Tây Dương", "Ấn Độ Dương", "Thái Bình Dương", "Bắc Băng Dương"], "answer": 2 },
+    { "text": "Ở áp suất tiêu chuẩn, nước sôi ở bao nhiêu độ C?", "choices": ["90", "100", "110", "120"], "answer": 1 },
+    { "text": "Một năm nhuận có bao nhiêu ngày?", "choices": ["364", "365", "366", "367"], "answer": 2 },
+    { "text": "Ai là tác giả của \"Truyện Kiều\"?", "choices": ["Nguyễn Du", "Nguyễn Trãi", "Hồ Xuân Hương", "Nguyễn Đình Chiểu"], "answer": 0 },
+    { "text": "Kim loại nào ở thể lỏng ở nhiệt độ phòng?", "choices": ["Sắt", "Thủy ngân", "Nhôm", "Đồng"], "answer": 1 },
+    { "text": "Con vật nào được gọi là \"chúa sơn lâm\"?", "choices": ["Sư tử", "Hổ", "Báo", "Gấu"], "answer": 1 },
+    { "text": "Ký hiệu hóa học của vàng là gì?", "choices": ["Ag", "Au", "Fe", "Cu"], "answer": 1 },
+    { "text": "Mỗi góc của tam giác đều bằng bao nhiêu độ?", "choices": ["45", "60", "90", "120"], "answer": 1 },
+    { "text": "Ngôn ngữ nào có nhiều người nói như tiếng mẹ đẻ nhất thế giới?", "choices": ["Tiếng Anh", "Tiếng Tây Ban Nha", "Tiếng Quan Thoại", "Tiếng Hindi"], "answer": 2, "time_limit": 20 },
+    { "text": "Theo cách gọi phổ biến, cầu vồng có bao nhiêu màu?", "choices": ["5", "6", "7", "8"], "answer": 2 },
+    { "text": "Mặt Trời mọc ở hướng nào?", "choices": ["Đông", "Nam", "Bắc", "Tây"], "answer": 0 },
+    { "text": "Một tuần có bao nhiêu giờ?", "choices": ["144", "168", "172", "186"], "answer": 1 },
+    { "text": "Loài chim nào thường được xem là biểu tượng của hòa bình?", "choices": ["Chim công", "Đại bàng", "Chim sẻ", "Bồ câu"], "answer": 3 },
+    { "text": "Hành tinh nào lớn nhất trong Hệ Mặt Trời?", "choices": ["Sao Thổ", "Sao Mộc", "Trái Đất", "Sao Hải Vương"], "answer": 1 },
+    { "text": "Khí nào chiếm tỉ lệ lớn nhất trong không khí?", "choices": ["Cacbonic", "Oxy", "Hiđro", "Nitơ"], "answer": 3 },
+    { "text": "Thế vận hội Olympic mùa hè thường được tổ chức mấy năm một lần?", "choices": ["2", "3", "4", "5"], "answer": 2 },
+    { "text": "Bức tranh \"Mona Lisa\" do ai vẽ?", "choices": ["Vincent van Gogh", "Michelangelo", "Pablo Picasso", "Leonardo da Vinci"], "answer": 3 },
+    { "text": "Đơn vị đo cường độ dòng điện là gì?", "choices": ["Vôn", "Oát", "Ôm", "Ampe"], "answer": 3 },
+    { "text": "Châu lục nào có diện tích lớn nhất?", "choices": ["Châu Á", "Châu Phi", "Châu Mỹ", "Châu Âu"], "answer": 0 }
+  ]
+}
