@@ -1,10 +1,21 @@
+# Luồng làm việc:
+#   - push / merge vào develop  -> chỉ kiểm tra (test, lint, build thử)
+#   - pull request vào develop hoặc main -> chỉ kiểm tra
+#   - push / merge vào main     -> kiểm tra, qua hết thì deploy lên server
 name: CI/CD
 
 on:
   push:
-    branches: [main]
+    branches: [main, develop]
   pull_request:
-  workflow_dispatch: # nút "Run workflow" trên tab Actions: deploy lại bản đang ở main
+    branches: [main, develop]
+  workflow_dispatch: # nút "Run workflow" trên tab Actions; chọn nhánh main để deploy lại
+
+# Push liên tiếp vào develop hoặc PR: huỷ lần chạy cũ, chỉ kiểm tra bản mới nhất.
+# Nhánh main thì không huỷ, để không cắt ngang một lần deploy đang chạy dở.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 jobs:
   test:

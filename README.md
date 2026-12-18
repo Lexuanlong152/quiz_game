@@ -21,7 +21,7 @@ Backend cho game đố vui realtime, viết bằng Go và PostgreSQL.
   - **Docker tự kiểm tra sức khoẻ** app.
 
   Hướng dẫn deploy từng bước (VPS bất kỳ, AWS, nền tảng khác): **[docs/DEPLOY.md](docs/DEPLOY.md)**.
-  Có sẵn **CI/CD bằng GitHub Actions**: push lên `main` là tự test, build và deploy lên server.
+  Có sẵn **CI/CD bằng GitHub Actions**: push hoặc merge vào `develop` thì tự kiểm tra; vào `main` thì kiểm tra xong tự deploy lên server.
 
 Module `task` cũ (lưu trong RAM) vẫn được giữ lại làm ví dụ so sánh.
 
@@ -86,7 +86,7 @@ internal/
       pgtest/               # helper cho test với database thật
 deploy/Caddyfile            # cấu hình Caddy (HTTPS, reverse proxy) khi chạy thật
 deploy/remote-deploy.sh     # GitHub Actions gọi script này trên server để chạy bản mới
-.github/workflows/ci.yml    # CI/CD: test, lint, build; push main thì tự deploy
+.github/workflows/ci.yml    # CI/CD: test, lint, build cho develop/main/PR; main thì tự deploy
 docker-compose.prod.yml     # chạy thật: Caddy + app + PostgreSQL
 docs/DEPLOY.md              # hướng dẫn đưa lên Internet
 ```
