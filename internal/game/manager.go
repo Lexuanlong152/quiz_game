@@ -26,6 +26,9 @@ type Config struct {
 	SendBuffer        int           // số message tối đa chờ gửi cho mỗi client
 	StartDelay        time.Duration // đếm ngược trước câu hỏi đầu tiên
 	TimeLimitUnit     time.Duration // 1 đơn vị time_limit của câu hỏi; là 1 giây, test đặt nhỏ hơn để chạy nhanh
+	// RevealDelay: công bố đáp án xong, chờ bấy lâu rồi tự sang câu tiếp theo (hoặc kết quả chung cuộc).
+	// Chủ phòng vẫn bấm được để chuyển sớm. Đặt 0 thì tắt, luôn chờ chủ phòng bấm.
+	RevealDelay time.Duration
 }
 
 // DefaultConfig trả về cấu hình mặc định.
@@ -41,6 +44,7 @@ func DefaultConfig() Config {
 		SendBuffer:        32,
 		StartDelay:        3 * time.Second,
 		TimeLimitUnit:     time.Second,
+		RevealDelay:       8 * time.Second,
 	}
 }
 

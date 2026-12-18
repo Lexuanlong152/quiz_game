@@ -283,8 +283,17 @@ function onReveal(d) {
     return li;
   }));
   prevRanks = new Map(d.leaderboard.map((e) => [e.id, e.rank]));
+  // Server tự chuyển sau remaining_ms; nút vẫn bấm được để chuyển ngay, kèm số giây đếm ngược.
+  const label = d.is_last ? 'Xem kết quả chung cuộc' : 'Câu tiếp theo';
   $('next').hidden = false;
-  $('next').textContent = d.is_last ? 'Xem kết quả chung cuộc' : 'Câu tiếp theo';
+  $('next').textContent = label;
+  if (d.remaining_ms > 0) {
+    runTimer(d.remaining_ms, d.remaining_ms, {
+      bar: $('q-bar'),
+      warn: false,
+      onSecond: (s) => { $('next').textContent = `${label} (${s})`; },
+    });
+  }
 }
 
 function onGameOver(d) {
@@ -426,7 +435,8 @@ let timerFrame = 0;
 
 // runTimer chạy thanh thời gian và con số giây còn lại.
 // onSecond(s) được gọi mỗi khi số giây hiển thị đổi (để phát tiếng tích tắc).
-function runTimer(remainingMs, totalMs, { bar, num, onSecond } = {}) {
+// warn: tô đỏ thanh thời gian ở 5 giây cuối (tắt khi chỉ đếm ngược chờ câu tiếp theo).
+function runTimer(remainingMs, totalMs, { bar, num, onSecond, warn = true } = {}) {
   cancelAnimationFrame(timerFrame);
   const end = performance.now() + remainingMs;
   let shown = -1;
@@ -437,7 +447,7 @@ function runTimer(remainingMs, totalMs, { bar, num, onSecond } = {}) {
     if (secs !== shown) {
       shown = secs;
       if (num) num.textContent = secs;
-      $('q-bar-box').classList.toggle('low', secs <= 5 && totalMs > 5000);
+      $('q-bar-box').classList.toggle('low', warn && secs <= 5 && totalMs > 5000);
       if (secs > 0 && onSecond) onSecond(secs);
     }
     if (left > 0) timerFrame = requestAnimationFrame(tick);

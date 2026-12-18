@@ -40,6 +40,7 @@ type revealMsg struct {
 	Correct     int   `json:"correct"`
 	Counts      []int `json:"counts"`
 	IsLast      bool  `json:"is_last"`
+	RemainingMS int64 `json:"remaining_ms"`
 	Leaderboard []struct {
 		Nickname string `json:"nickname"`
 		Score    int    `json:"score"`
@@ -187,6 +188,93 @@ func TestFullGame(t *testing.T) {
 			t.Errorf("score not reset: %+v", l.Players)
 		}
 	}
+}
+
+// Công bố đáp án xong, phòng tự sang câu tiếp theo rồi tự kết thúc, chủ phòng không cần bấm gì.
+func TestAutoAdvance(t *testing.T) {
+	cfg := flowConfig()
+	cfg.RevealDelay = 60 * time.Millisecond
+	host, an := setupOnePlayer(t, cfg)
+
+	host.send("start", nil)
+	host.waitFor("starting", nil)
+
+	var q questionMsg
+	host.waitFor("question", &q)
+	an.send("answer", map[string]int{"question_index": 0, "choice": 1})
+	var rv revealMsg
+	host.waitFor("reveal", &rv)
+	if rv.RemainingMS <= 0 || rv.RemainingMS > 60 {
+		t.Errorf("remaining_ms = %d, want 1..60", rv.RemainingMS)
+	}
+
+	// Không ai gửi "next": câu 2 tự đến sau RevealDelay.
+	start := time.Now()
+	host.waitFor("question", &q)
+	if q.Index != 1 {
+		t.Fatalf("auto-advanced to question %d, want 1", q.Index)
+	}
+	if time.Since(start) < 40*time.Millisecond {
+		t.Errorf("next question came after %v, should wait for RevealDelay", time.Since(start))
+	}
+
+	// Câu cuối: tự sang kết quả chung cuộc.
+	an.send("answer", map[string]int{"question_index": 1, "choice": 1})
+	host.waitFor("reveal", &rv)
+	if !rv.IsLast {
+		t.Error("is_last should be true on the last question")
+	}
+	start = time.Now()
+	host.waitFor("game_over", nil)
+	if time.Since(start) < 40*time.Millisecond {
+		t.Errorf("game over came after %v, should wait for RevealDelay", time.Since(start))
+	}
+}
+
+// RevealDelay = 0 thì không tự chuyển: reveal báo remaining_ms = 0, chủ phòng bấm "next" mới đi tiếp.
+func TestRevealDelayDisabled(t *testing.T) {
+	cfg := flowConfig()
+	cfg.RevealDelay = 0
+	host, an := setupOnePlayer(t, cfg)
+
+	host.send("start", nil)
+	host.waitFor("starting", nil)
+	host.waitFor("question", nil)
+	an.send("answer", map[string]int{"question_index": 0, "choice": 1})
+	var rv revealMsg
+	host.waitFor("reveal", &rv)
+	if rv.RemainingMS != 0 {
+		t.Errorf("remaining_ms = %d, want 0 when auto-advance is off", rv.RemainingMS)
+	}
+
+	// Đợi lâu hơn nhiều so với lúc tự chuyển (nếu có), rồi mới bấm "next".
+	// Nếu server đã lỡ tự sang câu 2 thì "next" này sẽ công bố luôn câu 2 khi chưa ai trả lời,
+	// câu trả lời của An bị từ chối và counts bên dưới sẽ là 0.
+	time.Sleep(100 * time.Millisecond)
+	host.send("next", nil)
+	var q questionMsg
+	host.waitFor("question", &q)
+	if q.Index != 1 {
+		t.Fatalf("question index = %d, want 1", q.Index)
+	}
+	an.send("answer", map[string]int{"question_index": 1, "choice": 1})
+	host.waitFor("reveal", &rv)
+	if rv.Index != 1 || rv.Counts[1] != 1 {
+		t.Errorf("reveal = %+v, want question 1 with An's answer counted", rv)
+	}
+}
+
+// setupOnePlayer mở phòng với cấu hình cfg, có chủ phòng và một người chơi "An".
+func setupOnePlayer(t *testing.T, cfg game.Config) (host, an *wsClient) {
+	t.Helper()
+	srv, _ := newServerWith(t, cfg, flowQuizzes)
+	_, room := createRoom(t, srv, 1)
+	host = dial(t, srv, room.Code)
+	host.send("hello", map[string]string{"role": "host", "token": room.HostToken})
+	host.expect("welcome", nil)
+	an, _ = joinPlayer(t, srv, room.Code, "An", "")
+	host.waitLobby(func(l lobby) bool { return len(l.Players) == 1 })
+	return host, an
 }
 
 func TestAnswerValidation(t *testing.T) {

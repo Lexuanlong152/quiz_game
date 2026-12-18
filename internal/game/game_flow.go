@@ -10,8 +10,8 @@ import (
 //
 //	lobby ──start──▶ starting ──(hết đếm ngược)──▶ question ──(hết giờ / mọi người đã trả lời / next)──▶ reveal
 //	  ▲                                              ▲                                                    │
-//	  │                                              └──────────────────next (còn câu)────────────────────┤
-//	  └──play_again── finished ◀──────────────────────────────next (hết câu)──────────────────────────────┘
+//	  │                                              └───────(hết RevealDelay / next) còn câu─────────────┤
+//	  └──play_again── finished ◀─────────────────────────────(hết RevealDelay / next) hết câu─────────────┘
 const (
 	stateLobby    = "lobby"
 	stateStarting = "starting"
@@ -54,6 +54,8 @@ func (r *Room) onTimer() {
 		r.beginQuestion(0)
 	case stateQuestion:
 		r.revealAnswer()
+	case stateReveal:
+		r.advance()
 	}
 }
 
@@ -85,13 +87,18 @@ func (r *Room) next(host *client) {
 	case stateQuestion:
 		r.revealAnswer() // bỏ qua thời gian còn lại
 	case stateReveal:
-		if r.qIndex+1 < len(r.set.Questions) {
-			r.beginQuestion(r.qIndex + 1)
-		} else {
-			r.finish()
-		}
+		r.advance() // không chờ hết RevealDelay
 	default:
 		r.sendError(host, "bad_state", "nothing to advance")
+	}
+}
+
+// advance rời màn hình công bố đáp án: sang câu tiếp theo, hoặc kết thúc nếu đã hết câu.
+func (r *Room) advance() {
+	if r.qIndex+1 < len(r.set.Questions) {
+		r.beginQuestion(r.qIndex + 1)
+	} else {
+		r.finish()
 	}
 }
 
@@ -211,7 +218,10 @@ func (r *Room) revealAnswer() {
 		p.last.Rank = rank[p.id]
 	}
 
-	r.lastReveal = encode(msgReveal, revealData{
+	if r.cfg.RevealDelay > 0 {
+		r.setTimer(r.cfg.RevealDelay) // hết giờ thì onTimer tự gọi advance()
+	}
+	r.lastReveal = &revealData{
 		Index:       r.qIndex,
 		Total:       len(r.set.Questions),
 		Text:        q.Text,
@@ -220,8 +230,8 @@ func (r *Room) revealAnswer() {
 		Counts:      counts,
 		Leaderboard: board,
 		IsLast:      r.qIndex == len(r.set.Questions)-1,
-	})
-	r.broadcast(r.lastReveal)
+	}
+	r.broadcast(r.revealMsg())
 	for _, p := range r.players {
 		if p.client != nil {
 			r.send(p.client, encode(msgAnswerResult, *p.last))
@@ -247,7 +257,7 @@ func (r *Room) sendState(c *client) {
 	case stateQuestion:
 		r.send(c, r.questionMsg(c))
 	case stateReveal:
-		r.send(c, r.lastReveal)
+		r.send(c, r.revealMsg())
 		if p := r.findPlayer(c.playerID); p != nil && !c.isHost && p.last != nil {
 			r.send(c, encode(msgAnswerResult, *p.last))
 		}
@@ -257,6 +267,16 @@ func (r *Room) sendState(c *client) {
 }
 
 // ---- Tiện ích ----
+
+// revealMsg tạo message "reveal" với thời gian còn lại tính tại lúc gửi,
+// để người vào lại giữa chừng thấy đúng số giây trước khi sang câu mới.
+func (r *Room) revealMsg() []byte {
+	d := *r.lastReveal
+	if r.timer != nil {
+		d.RemainingMS = r.remaining()
+	}
+	return encode(msgReveal, d)
+}
 
 // points: đúng ngay lập tức được 1000 điểm, đúng ở giây cuối được 500.
 func points(elapsed, limit time.Duration) int {
