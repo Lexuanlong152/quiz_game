@@ -29,6 +29,9 @@ type Config struct {
 	// RevealDelay: công bố đáp án xong, chờ bấy lâu rồi tự sang câu tiếp theo (hoặc kết quả chung cuộc).
 	// Chủ phòng vẫn bấm được để chuyển sớm. Đặt 0 thì tắt, luôn chờ chủ phòng bấm.
 	RevealDelay time.Duration
+	// ShuffleQuestions: xáo thứ tự câu hỏi mỗi khi bắt đầu ván (kể cả "Chơi lại").
+	// Test tắt đi để biết trước câu nào đến trước.
+	ShuffleQuestions bool
 }
 
 // DefaultConfig trả về cấu hình mặc định.
@@ -45,6 +48,7 @@ func DefaultConfig() Config {
 		StartDelay:        3 * time.Second,
 		TimeLimitUnit:     time.Second,
 		RevealDelay:       8 * time.Second,
+		ShuffleQuestions:  true,
 	}
 }
 

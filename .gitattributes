@@ -1,3 +1,7 @@
-# Script chạy trên Linux phải giữ xuống dòng kiểu LF, kể cả khi sửa trên Windows.
+# Mọi file văn bản dùng xuống dòng kiểu LF, kể cả khi checkout trên Windows
+# (Git for Windows mặc định đổi sang CRLF, làm gofmt và golangci-lint báo lỗi định dạng).
+* text=auto eol=lf
+
+# Script chạy trên Linux bắt buộc phải là LF.
 *.sh      text eol=lf
 Caddyfile text eol=lf

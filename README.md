@@ -29,7 +29,7 @@ Module `task` cũ (lưu trong RAM) vẫn được giữ lại làm ví dụ so s
 
 1. Chạy server (xem phần Bắt đầu nhanh) rồi mở http://localhost:8080/host.html, chọn bộ câu hỏi và bấm **Tạo phòng**.
 2. Mở thêm vài tab http://localhost:8080, nhập mã phòng và tên. Mỗi tab là một người chơi.
-3. Bấm **Bắt đầu** ở tab chủ phòng, rồi trả lời ở các tab người chơi. Khi mọi người đã trả lời (hoặc hết giờ), đáp án được công bố; sau 8 giây game tự sang câu tiếp theo (chủ phòng bấm **Câu tiếp theo** nếu muốn chuyển ngay).
+3. Bấm **Bắt đầu** ở tab chủ phòng, rồi trả lời ở các tab người chơi. Khi mọi người đã trả lời (hoặc hết giờ), đáp án được công bố; sau 8 giây game tự sang câu tiếp theo (chủ phòng bấm **Câu tiếp theo** nếu muốn chuyển ngay). Mỗi ván (kể cả **Chơi lại**) câu hỏi được xáo thứ tự ngẫu nhiên.
 4. Thử tải lại trang giữa chừng: người chơi quay về đúng câu đang hỏi, giữ nguyên điểm và đáp án đã chọn.
 
 **Chơi bằng điện thoại:** điện thoại và máy tính dùng chung wifi, rồi quét mã QR trên trang chủ phòng.

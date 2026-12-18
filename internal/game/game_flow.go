@@ -2,8 +2,11 @@ package game
 
 import (
 	"cmp"
+	mrand "math/rand/v2" // thứ tự câu hỏi không cần bí mật, rand thường là đủ
 	"slices"
 	"time"
+
+	"goapp/internal/quiz"
 )
 
 // Các trạng thái của phòng và cách chuyển giữa chúng:
@@ -75,6 +78,9 @@ func (r *Room) startGame(host *client) {
 		return
 	}
 	r.resetScores()
+	if r.cfg.ShuffleQuestions {
+		r.set.Questions = shuffled(r.set.Questions)
+	}
 	r.state = stateStarting
 	r.setTimer(r.cfg.StartDelay)
 	r.log.Info("game started", "players", len(r.players))
@@ -267,6 +273,14 @@ func (r *Room) sendState(c *client) {
 }
 
 // ---- Tiện ích ----
+
+// shuffled trả về bản sao của qs đã xáo thứ tự ngẫu nhiên; qs giữ nguyên.
+// Chép ra bản mới để không đụng vào slice có thể đang được nơi khác dùng chung.
+func shuffled(qs []quiz.Question) []quiz.Question {
+	out := slices.Clone(qs)
+	mrand.Shuffle(len(out), func(i, j int) { out[i], out[j] = out[j], out[i] })
+	return out
+}
 
 // revealMsg tạo message "reveal" với thời gian còn lại tính tại lúc gửi,
 // để người vào lại giữa chừng thấy đúng số giây trước khi sang câu mới.
