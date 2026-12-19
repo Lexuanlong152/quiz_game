@@ -75,6 +75,12 @@ Content-Type: application/json
 
 {"quiz_set_id": 1}
 
+### Tạo phòng "Ngẫu nhiên": mỗi ván bốc 15 câu từ mọi bộ
+POST {{base}}/api/v1/rooms
+Content-Type: application/json
+
+{"random": true}
+
 ### Xem phòng (thay mã phòng), kèm join_url
 GET {{base}}/api/v1/rooms/1234
 

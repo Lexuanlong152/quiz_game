@@ -62,6 +62,19 @@ func (s *Service) GetSet(ctx context.Context, id int64) (Set, error) {
 	return set, nil
 }
 
+// randomPerGame là số câu mỗi ván khi chơi bộ "Ngẫu nhiên".
+const randomPerGame = 15
+
+// RandomSet trả về bộ "Ngẫu nhiên": gom câu hỏi của mọi bộ, mỗi ván chỉ bốc một phần.
+// Bộ này không có trong database nên ID = 0.
+func (s *Service) RandomSet(ctx context.Context) (Set, error) {
+	qs, err := s.repo.ListAllQuestions(ctx)
+	if err != nil {
+		return Set{}, err
+	}
+	return Set{Title: "Ngẫu nhiên", Questions: qs, PerGame: randomPerGame}, nil
+}
+
 func (s *Service) CreateSet(ctx context.Context, in SetInput) (Set, error) {
 	set := Set{Title: in.Title, Description: in.Description}
 	if err := validateSet(&set); err != nil {

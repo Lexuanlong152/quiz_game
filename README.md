@@ -29,7 +29,7 @@ Module `task` cũ (lưu trong RAM) vẫn được giữ lại làm ví dụ so s
 
 1. Chạy server (xem phần Bắt đầu nhanh) rồi mở http://localhost:8080/host.html, chọn bộ câu hỏi và bấm **Tạo phòng**.
 2. Mở thêm vài tab http://localhost:8080, nhập mã phòng và tên. Mỗi tab là một người chơi.
-3. Bấm **Bắt đầu** ở tab chủ phòng, rồi trả lời ở các tab người chơi. Khi mọi người đã trả lời (hoặc hết giờ), đáp án được công bố; sau 8 giây game tự sang câu tiếp theo (chủ phòng bấm **Câu tiếp theo** nếu muốn chuyển ngay). Mỗi ván (kể cả **Chơi lại**) câu hỏi được xáo thứ tự ngẫu nhiên.
+3. Bấm **Bắt đầu** ở tab chủ phòng, rồi trả lời ở các tab người chơi. Khi mọi người đã trả lời (hoặc hết giờ), đáp án được công bố; sau 8 giây game tự sang câu tiếp theo (chủ phòng bấm **Câu tiếp theo** nếu muốn chuyển ngay). Mỗi ván (kể cả **Chơi lại**) câu hỏi được xáo thứ tự ngẫu nhiên. Chọn bộ **🎲 Ngẫu nhiên** thì mỗi ván bốc 15 câu từ tất cả các bộ, chơi lại trong cùng phòng không gặp lại câu cũ cho tới khi gần hết câu.
 4. Thử tải lại trang giữa chừng: người chơi quay về đúng câu đang hỏi, giữ nguyên điểm và đáp án đã chọn.
 
 **Chơi bằng điện thoại:** điện thoại và máy tính dùng chung wifi, rồi quét mã QR trên trang chủ phòng.
@@ -108,7 +108,7 @@ Các route đánh dấu 🔒 cần header `Authorization: Bearer <ADMIN_TOKEN>`.
 | GET | `/api/v1/questions/{id}` 🔒 | Xem một câu hỏi |
 | PATCH | `/api/v1/questions/{id}` 🔒 | Sửa câu hỏi |
 | DELETE | `/api/v1/questions/{id}` 🔒 | Xoá câu hỏi |
-| POST | `/api/v1/rooms` | Tạo phòng: `{"quiz_set_id": 1}` → `{"code", "host_token", "quiz_set", "join_url"}` |
+| POST | `/api/v1/rooms` | Tạo phòng: `{"quiz_set_id": 1}`, hoặc `{"random": true}` để bốc câu từ mọi bộ → `{"code", "host_token", "quiz_set", "join_url"}` |
 | GET | `/api/v1/rooms/{code}` | Thông tin phòng (số người chơi, chủ phòng có đang kết nối không, `join_url`) |
 | GET | `/api/v1/rooms/{code}/qr.svg` | Ảnh mã QR chứa `join_url` |
 | GET | `/ws/rooms/{code}` | Kết nối WebSocket vào phòng |
@@ -232,4 +232,4 @@ Test với database tạo một schema tạm (`test_xxxxx`) cho mỗi lần ch�
 4. ~~Giao diện web cho điện thoại, mã QR, âm thanh, hiệu ứng~~ ✅
 5. ~~Sẵn sàng deploy lên Internet: HTTPS, bảo mật, hướng dẫn~~ ✅ (xem [docs/DEPLOY.md](docs/DEPLOY.md))
 
-Ý tưởng tiếp theo: trang quản trị để soạn bộ câu hỏi bằng giao diện thay vì gọi API, chuỗi trả lời đúng liên tiếp (streak), xáo trộn thứ tự câu hỏi.
+Ý tưởng tiếp theo: trang quản trị để soạn bộ câu hỏi bằng giao diện thay vì gọi API, chuỗi trả lời đúng liên tiếp (streak), xáo trộn vị trí đáp án.

@@ -27,6 +27,10 @@ type Set struct {
 	Questions     []Question `json:"questions,omitempty"`
 	CreatedAt     time.Time  `json:"created_at"`
 	UpdatedAt     time.Time  `json:"updated_at"`
+
+	// PerGame: mỗi ván chỉ bốc bấy nhiêu câu trong Questions. 0 nghĩa là hỏi hết.
+	// Không lưu trong database, chỉ dùng cho bộ "Ngẫu nhiên" (xem Service.RandomSet).
+	PerGame int `json:"-"`
 }
 
 // Question là một câu hỏi trắc nghiệm thuộc một bộ.
@@ -51,6 +55,7 @@ type Repository interface {
 	DeleteSet(ctx context.Context, id int64) error
 
 	ListQuestions(ctx context.Context, setID int64) ([]Question, error)
+	ListAllQuestions(ctx context.Context) ([]Question, error) // câu hỏi của mọi bộ
 	GetQuestion(ctx context.Context, id int64) (Question, error)
 	CreateQuestion(ctx context.Context, q Question) (Question, error)
 	UpdateQuestion(ctx context.Context, q Question) (Question, error)

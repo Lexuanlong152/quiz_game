@@ -17,9 +17,10 @@ import (
 
 // QuizSource là thứ game cần từ quiz: lấy bộ câu hỏi kèm câu hỏi.
 // Khai báo interface nhỏ ngay tại nơi dùng (thay vì phụ thuộc cả quiz.Service)
-// giúp viết test dễ: chỉ cần một struct giả có hàm GetSet.
+// giúp viết test dễ: chỉ cần một struct giả có các hàm này.
 type QuizSource interface {
 	GetSet(ctx context.Context, id int64) (quiz.Set, error)
+	RandomSet(ctx context.Context) (quiz.Set, error)
 }
 
 // Handler phơi phần phòng chơi ra HTTP và WebSocket.
@@ -45,6 +46,7 @@ func (h *Handler) Register(mux *http.ServeMux) {
 
 type createRoomInput struct {
 	QuizSetID int64 `json:"quiz_set_id"`
+	Random    bool  `json:"random"` // true: bốc câu từ mọi bộ, bỏ qua quiz_set_id
 }
 
 type createRoomOutput struct {
@@ -73,7 +75,13 @@ func (h *Handler) createRoom(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	set, err := h.quizzes.GetSet(r.Context(), in.QuizSetID)
+	var set quiz.Set
+	var err error
+	if in.Random {
+		set, err = h.quizzes.RandomSet(r.Context())
+	} else {
+		set, err = h.quizzes.GetSet(r.Context(), in.QuizSetID)
+	}
 	switch {
 	case errors.Is(err, quiz.ErrNotFound):
 		writeFieldError(w, "quiz_set_id", "quiz set not found")

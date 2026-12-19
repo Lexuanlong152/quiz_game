@@ -103,6 +103,12 @@ func TestImportSetIsAtomic(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
+	if _, err := repo.ImportSet(ctx, quiz.Set{Title: "Bộ khác"}, []quiz.Question{ok}); err != nil {
+		t.Fatal(err)
+	}
+	if all, err := repo.ListAllQuestions(ctx); err != nil || len(all) != 3 {
+		t.Fatalf("ListAllQuestions = %+v, %v; want 3 questions from both sets", all, err)
+	}
 	if qs, _ := repo.ListQuestions(ctx, set.ID); len(qs) != 2 || qs[1].Position != 2 {
 		t.Fatalf("ImportSet questions = %+v", qs)
 	}
