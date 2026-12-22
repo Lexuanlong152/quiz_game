@@ -41,7 +41,10 @@ async function loadQuizSets() {
       select.replaceChildren(new Option('Chưa có bộ câu hỏi nào, chạy go run ./cmd/seed', ''));
       return;
     }
-    select.replaceChildren(...usable.map((s) => new Option(`${s.title} (${s.question_count} câu)`, s.id)));
+    select.replaceChildren(
+      new Option('🎲 Ngẫu nhiên (trộn tất cả các bộ)', 'random'),
+      ...usable.map((s) => new Option(`${s.title} (${s.question_count} câu)`, s.id)),
+    );
   } catch {
     $('setup-error').textContent = 'Không tải được danh sách bộ câu hỏi.';
   }
@@ -53,10 +56,11 @@ $('create-form').addEventListener('submit', async (e) => {
   e.preventDefault();
   $('create-btn').disabled = true;
   $('setup-error').textContent = '';
+  const choice = $('quiz-set').value;
   const res = await fetch('/api/v1/rooms', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ quiz_set_id: Number($('quiz-set').value) }),
+    body: JSON.stringify(choice === 'random' ? { random: true } : { quiz_set_id: Number(choice) }),
   });
   const body = await res.json();
   $('create-btn').disabled = false;

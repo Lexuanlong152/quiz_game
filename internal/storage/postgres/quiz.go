@@ -132,7 +132,15 @@ func scanQuestion(row pgx.Row) (quiz.Question, error) {
 }
 
 func (r *QuizRepository) ListQuestions(ctx context.Context, setID int64) ([]quiz.Question, error) {
-	rows, err := r.db.Query(ctx, selectQuestion+` WHERE quiz_set_id = $1 ORDER BY position, id`, setID)
+	return r.queryQuestions(ctx, selectQuestion+` WHERE quiz_set_id = $1 ORDER BY position, id`, setID)
+}
+
+func (r *QuizRepository) ListAllQuestions(ctx context.Context) ([]quiz.Question, error) {
+	return r.queryQuestions(ctx, selectQuestion+` ORDER BY quiz_set_id, position, id`)
+}
+
+func (r *QuizRepository) queryQuestions(ctx context.Context, sql string, args ...any) ([]quiz.Question, error) {
+	rows, err := r.db.Query(ctx, sql, args...)
 	if err != nil {
 		return nil, err
 	}

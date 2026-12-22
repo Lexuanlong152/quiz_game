@@ -2,6 +2,7 @@ package game_test
 
 import (
 	"encoding/json"
+	"net/http"
 	"net/http/httptest"
 	"strings"
 	"testing"
@@ -356,5 +357,60 @@ func expectError(t *testing.T, c *wsClient, code string) {
 	c.waitFor("error", &e)
 	if e.Code != code {
 		t.Errorf("error code = %q, want %q", e.Code, code)
+	}
+}
+
+// Tạo phòng với {"random": true}, chơi 2 ván: mỗi ván 1 câu và hai ván khác câu nhau.
+func TestRandomRoom(t *testing.T) {
+	quizzes := fakeQuizzes{
+		1: {ID: 1, Questions: []quiz.Question{{ID: 1, Text: "Câu bộ 1", Choices: []string{"a", "b"}, TimeLimit: 10}}},
+		2: {ID: 2, Questions: []quiz.Question{{ID: 2, Text: "Câu bộ 2", Choices: []string{"a", "b"}, TimeLimit: 10}}},
+	}
+	cfg := testConfig()
+	cfg.StartDelay = time.Millisecond
+	srv, _ := newServerWith(t, cfg, quizzes)
+
+	res, err := http.Post(srv.URL+"/api/v1/rooms", "application/json", strings.NewReader(`{"random": true}`))
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer res.Body.Close()
+	var room struct {
+		roomCreated
+		QuizSet game.SetSummary `json:"quiz_set"`
+	}
+	if err := json.NewDecoder(res.Body).Decode(&room); err != nil {
+		t.Fatal(err)
+	}
+	if res.StatusCode != http.StatusCreated || room.QuizSet.QuestionCount != 1 {
+		t.Fatalf("create random room: status %d, %+v", res.StatusCode, room)
+	}
+
+	host := dial(t, srv, room.Code)
+	host.send("hello", map[string]string{"role": "host", "token": room.HostToken})
+	host.expect("welcome", nil)
+	joinPlayer(t, srv, room.Code, "An", "")
+	host.waitLobby(func(l lobby) bool { return len(l.Players) == 1 })
+
+	var texts []string
+	for range 2 {
+		host.send("start", nil)
+		host.waitFor("starting", nil)
+		var q struct {
+			Text  string `json:"text"`
+			Total int    `json:"total"`
+		}
+		host.waitFor("question", &q)
+		if q.Total != 1 {
+			t.Errorf("total = %d, want 1", q.Total)
+		}
+		texts = append(texts, q.Text)
+		host.send("next", nil) // công bố
+		host.waitFor("reveal", nil)
+		host.send("next", nil) // hết câu -> kết thúc
+		host.waitFor("game_over", nil)
+	}
+	if texts[0] == texts[1] {
+		t.Errorf("both games asked %q", texts[0])
 	}
 }

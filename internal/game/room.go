@@ -60,7 +60,7 @@ type Room struct {
 	// Các field này không đổi sau khi tạo, goroutine nào đọc cũng an toàn.
 	Code      string
 	hostToken string
-	set       quiz.Set
+	pool      []quiz.Question // mọi câu hỏi phòng này có thể dùng
 	createdAt time.Time
 	cfg       Config
 	log       *slog.Logger
@@ -78,14 +78,16 @@ type Room struct {
 	lastActive time.Time
 
 	// Trạng thái vòng chơi (xem game_flow.go).
-	qIndex       int            // câu hỏi hiện tại, bắt đầu từ 0
-	qStart       time.Time      // lúc câu hỏi hiện tại bắt đầu
-	qLimit       time.Duration  // thời gian trả lời của câu hiện tại
-	answers      map[int]answer // playerID -> câu trả lời cho câu hiện tại
-	timer        *time.Timer    // hẹn giờ chuyển trạng thái (hết đếm ngược, hết giờ trả lời, hết giờ xem đáp án)
-	phaseEnd     time.Time      // lúc timer sẽ kêu
-	lastReveal   *revealData    // nội dung "reveal" gần nhất, gửi lại cho người vào lại
-	lastGameOver []byte         // message "game_over", gửi lại cho người vào lại
+	set          quiz.Set        // set.Questions là các câu của ván hiện tại
+	deck         []quiz.Question // các câu đã xáo nhưng chưa hỏi, chỉ dùng khi set.PerGame > 0
+	qIndex       int             // câu hỏi hiện tại, bắt đầu từ 0
+	qStart       time.Time       // lúc câu hỏi hiện tại bắt đầu
+	qLimit       time.Duration   // thời gian trả lời của câu hiện tại
+	answers      map[int]answer  // playerID -> câu trả lời cho câu hiện tại
+	timer        *time.Timer     // hẹn giờ chuyển trạng thái (hết đếm ngược, hết giờ trả lời, hết giờ xem đáp án)
+	phaseEnd     time.Time       // lúc timer sẽ kêu
+	lastReveal   *revealData     // nội dung "reveal" gần nhất, gửi lại cho người vào lại
+	lastGameOver []byte          // message "game_over", gửi lại cho người vào lại
 }
 
 func newRoom(code string, set quiz.Set, cfg Config, log *slog.Logger, onClose func(*Room)) *Room {
@@ -94,6 +96,7 @@ func newRoom(code string, set quiz.Set, cfg Config, log *slog.Logger, onClose fu
 		Code:       code,
 		hostToken:  rand.Text(),
 		set:        set,
+		pool:       set.Questions,
 		createdAt:  now,
 		cfg:        cfg,
 		log:        log.With("room", code),
@@ -472,6 +475,9 @@ func summarize(s quiz.Set) SetSummary {
 	n := s.QuestionCount
 	if len(s.Questions) > 0 {
 		n = len(s.Questions)
+	}
+	if s.PerGame > 0 {
+		n = min(n, s.PerGame)
 	}
 	return SetSummary{ID: s.ID, Title: s.Title, QuestionCount: n}
 }

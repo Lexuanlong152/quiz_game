@@ -30,6 +30,15 @@ func (f fakeQuizzes) GetSet(_ context.Context, id int64) (quiz.Set, error) {
 	return s, nil
 }
 
+// RandomSet gom câu hỏi của mọi bộ, mỗi ván bốc 1 câu.
+func (f fakeQuizzes) RandomSet(context.Context) (quiz.Set, error) {
+	set := quiz.Set{Title: "Ngẫu nhiên", PerGame: 1}
+	for _, s := range f {
+		set.Questions = append(set.Questions, s.Questions...)
+	}
+	return set, nil
+}
+
 var testQuizzes = fakeQuizzes{
 	1: {ID: 1, Title: "Bộ 1", Questions: []quiz.Question{{ID: 1, Text: "?", Choices: []string{"a", "b"}}}},
 	2: {ID: 2, Title: "Bộ rỗng"},

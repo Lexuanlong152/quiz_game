@@ -78,9 +78,7 @@ func (r *Room) startGame(host *client) {
 		return
 	}
 	r.resetScores()
-	if r.cfg.ShuffleQuestions {
-		r.set.Questions = shuffled(r.set.Questions)
-	}
+	r.set.Questions = r.pickQuestions()
 	r.state = stateStarting
 	r.setTimer(r.cfg.StartDelay)
 	r.log.Info("game started", "players", len(r.players))
@@ -273,6 +271,29 @@ func (r *Room) sendState(c *client) {
 }
 
 // ---- Tiện ích ----
+
+// pickQuestions chọn câu hỏi cho ván mới.
+//
+// Bộ thường: hỏi hết, xáo thứ tự. Bộ "Ngẫu nhiên" (PerGame > 0): bốc tiếp từ deck như chia bài,
+// nên các ván "Chơi lại" trong cùng phòng không gặp lại câu cũ cho tới khi không đủ câu để chia.
+func (r *Room) pickQuestions() []quiz.Question {
+	fresh := func() []quiz.Question {
+		if r.cfg.ShuffleQuestions {
+			return shuffled(r.pool)
+		}
+		return r.pool
+	}
+	n := r.set.PerGame
+	if n <= 0 || n >= len(r.pool) {
+		return fresh()
+	}
+	if len(r.deck) < n {
+		r.deck = fresh()
+	}
+	picked := r.deck[:n]
+	r.deck = r.deck[n:]
+	return picked
+}
 
 // shuffled trả về bản sao của qs đã xáo thứ tự ngẫu nhiên; qs giữ nguyên.
 // Chép ra bản mới để không đụng vào slice có thể đang được nơi khác dùng chung.
